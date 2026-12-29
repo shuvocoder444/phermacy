@@ -10,7 +10,7 @@
 
     <!-- Main Content Area with Register Form -->
     <main class="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 relative z-10">
-        
+
         <!-- Decorative Ambient Background Gradient -->
         <div class="absolute inset-0 bg-gradient-to-b from-emerald-50/60 via-transparent to-transparent pointer-events-none"></div>
 
@@ -19,8 +19,8 @@
             <!-- Title & Subtitle -->
             <div class="text-center space-y-2">
                 <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-sm">
-                    <span class="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                    <span>🎁 কোনো ক্রেডিট কার্ড ছাড়াই ১৪ দিনের সম্পূর্ণ ফ্রি ট্রায়াল</span>
+
+                    <span><i class="ph ph-gift" aria-hidden="true"></i> কোনো ক্রেডিট কার্ড ছাড়াই ১৪ দিনের সম্পূর্ণ ফ্রি ট্রায়াল</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                     নতুন ফার্মেসি রেজিস্ট্রেশন
@@ -42,13 +42,13 @@
 
             <!-- Registration Card -->
             <div class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 space-y-6" x-data="{ showPass: false }">
-                
+
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <h2 class="text-base font-extrabold text-slate-800">ফার্মেসি সেটআপ ফরম</h2>
                         <p class="text-[11px] text-slate-400">নিচের তথ্যগুলো পূরণ করে তাৎক্ষণিক আপনার একাউন্ট চালু করুন</p>
                     </div>
-                    <span class="text-2xl">🏪</span>
+                    <span class="text-2xl"><i class="ph ph-storefront" aria-hidden="true"></i></span>
                 </div>
 
                 <form method="POST" action="{% url 'register' %}" class="space-y-5 text-xs">
@@ -57,60 +57,60 @@
                     <!-- Section 1: Pharmacy Details -->
                     <div class="space-y-3 pb-4 border-b border-slate-100">
                         <h3 class="font-bold text-emerald-700 text-xs uppercase tracking-wider flex items-center space-x-1.5">
-                            <span>🏥</span>
+                            <span><i class="ph ph-hospital" aria-hidden="true"></i></span>
                             <span>ফার্মেসির বিবরণ</span>
                         </h3>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">ফার্মেসির নাম (ইংরেজি) <span class="text-rose-500">*</span></label>
-                                <input 
-                                    type="text" 
-                                    name="pharmacy_name" 
-                                    value="{{ pharmacy_name|default:'' }}" 
-                                    required 
-                                    placeholder="e.g. Popular Pharmacy" 
+                                <input
+                                    type="text"
+                                    name="pharmacy_name"
+                                    value="{{ pharmacy_name|default:'' }}"
+                                    required
+                                    placeholder="e.g. Popular Pharmacy"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">ফার্মেসির নাম (বাংলায়)</label>
-                                <input 
-                                    type="text" 
-                                    name="pharmacy_name_bn" 
-                                    value="{{ pharmacy_name_bn|default:'' }}" 
-                                    placeholder="e.g. পপুলার ফার্মেসি" 
+                                <input
+                                    type="text"
+                                    name="pharmacy_name_bn"
+                                    value="{{ pharmacy_name_bn|default:'' }}"
+                                    placeholder="e.g. পপুলার ফার্মেসি"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">মোবাইল নম্বর <span class="text-rose-500">*</span></label>
-                                <input 
-                                    type="text" 
-                                    name="phone" 
-                                    value="{{ phone|default:'' }}" 
-                                    required 
-                                    placeholder="e.g. 01712345678" 
+                                <input
+                                    type="text"
+                                    name="phone"
+                                    value="{{ phone|default:'' }}"
+                                    required
+                                    placeholder="e.g. 01712345678"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">ড্রাগ লাইসেন্স নম্বর (ঐচ্ছিক)</label>
-                                <input 
-                                    type="text" 
-                                    name="drug_license" 
-                                    value="{{ drug_license|default:'' }}" 
-                                    placeholder="e.g. DC-12345/2024" 
+                                <input
+                                    type="text"
+                                    name="drug_license"
+                                    value="{{ drug_license|default:'' }}"
+                                    placeholder="e.g. DC-12345/2024"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="sm:col-span-2 space-y-1">
                                 <label class="block font-bold text-slate-700">ফার্মেসির ঠিকানা</label>
-                                <input 
-                                    type="text" 
-                                    name="address" 
-                                    value="{{ address|default:'' }}" 
-                                    placeholder="e.g. বাড়ি-১২, রোড-৪, উত্তরা, ঢাকা" 
+                                <input
+                                    type="text"
+                                    name="address"
+                                    value="{{ address|default:'' }}"
+                                    placeholder="e.g. বাড়ি-১২, রোড-৪, উত্তরা, ঢাকা"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
                         </div>
@@ -119,71 +119,71 @@
                     <!-- Section 2: Owner & Admin Login Account -->
                     <div class="space-y-3">
                         <h3 class="font-bold text-teal-700 text-xs uppercase tracking-wider flex items-center space-x-1.5">
-                            <span>👤</span>
+                            <span><i class="ph ph-user" aria-hidden="true"></i></span>
                             <span>ফার্মেসি মালিক / এডমিন লগইন তথ্য</span>
                         </h3>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">মালিকের নাম</label>
-                                <input 
-                                    type="text" 
-                                    name="owner_name" 
-                                    value="{{ owner_name|default:'' }}" 
-                                    placeholder="e.g. মো: রফিকুল ইসলাম" 
+                                <input
+                                    type="text"
+                                    name="owner_name"
+                                    value="{{ owner_name|default:'' }}"
+                                    placeholder="e.g. মো: রফিকুল ইসলাম"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">ইউজারনেম (লগইনের জন্য) <span class="text-rose-500">*</span></label>
-                                <input 
-                                    type="text" 
-                                    name="username" 
-                                    value="{{ username|default:'' }}" 
-                                    required 
-                                    placeholder="e.g. rafiq বা 01712345678" 
+                                <input
+                                    type="text"
+                                    name="username"
+                                    value="{{ username|default:'' }}"
+                                    required
+                                    placeholder="e.g. rafiq বা 01712345678"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">পাসওয়ার্ড <span class="text-rose-500">*</span></label>
-                                <input 
-                                    :type="showPass ? 'text' : 'password'" 
-                                    name="password" 
-                                    required 
-                                    placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" 
+                                <input
+                                    :type="showPass ? 'text' : 'password'"
+                                    name="password"
+                                    required
+                                    placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
 
                             <div class="space-y-1">
                                 <label class="block font-bold text-slate-700">পাসওয়ার্ড নিশ্চিত করুন <span class="text-rose-500">*</span></label>
-                                <input 
-                                    :type="showPass ? 'text' : 'password'" 
-                                    name="password_confirm" 
-                                    required 
-                                    placeholder="পুনরায় টাইপ করুন" 
+                                <input
+                                    :type="showPass ? 'text' : 'password'"
+                                    name="password_confirm"
+                                    required
+                                    placeholder="পুনরায় টাইপ করুন"
                                     class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                             </div>
                         </div>
 
                         <div class="flex items-center space-x-2 pt-1">
                             <input type="checkbox" id="togglePass" @change="showPass = !showPass" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-                            <label for="togglePass" class="text-[11px] text-slate-500 font-medium cursor-pointer">পাসওয়ার্ড দেখুন (Show Password)</label>
+                            <label for="togglePass" class="text-[11px] text-slate-500 font-medium cursor-pointer">পাসওয়ার্ড দেখান</label>
                         </div>
                     </div>
 
                     <!-- Submit Button -->
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-600/25 transition-all flex items-center justify-center space-x-2 transform active:scale-[0.98]">
-                        <span>🚀</span>
+                        <span><i class="ph ph-rocket" aria-hidden="true"></i></span>
                         <span>ফার্মেসি একাউন্ট তৈরি করুন ও শুরু করুন</span>
                     </button>
                 </form>
 
                 <!-- Bottom redirect to login -->
                 <div class="text-center pt-3 border-t border-slate-100 text-xs text-slate-500">
-                    ইতিমধ্যে অ্যাকাউন্ট আছে? 
+                    ইতিমধ্যে অ্যাকাউন্ট আছে?
                     <a href="{% url 'login' %}" class="text-emerald-600 font-extrabold hover:underline ml-1">লগইন করুন</a>
                 </div>
             </div>
@@ -191,7 +191,7 @@
             <!-- Help / Hotline Note -->
             <div class="text-center space-y-1 text-xs text-slate-500">
                 <p>সাহায্য প্রয়োজন? যেকোনো সময় আমাদের কাস্টমার সার্ভিসে যোগাযোগ করুন:</p>
-                <p class="font-bold text-slate-700">📞 হটলাইন: +880 1899-112233 • ✉️ support@webkoders.com</p>
+                <p class="font-bold text-slate-700"><i class="ph ph-phone" aria-hidden="true"></i> হটলাইন: +880 1899-112233 • <i class="ph ph-envelope-simple" aria-hidden="true"></i> support@webkoders.com</p>
             </div>
         </div>
     </main>

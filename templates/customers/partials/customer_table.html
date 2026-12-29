@@ -1,68 +1,62 @@
-<table class="w-full text-left text-xs">
-    <thead class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+<table class="ph-table">
+    <thead>
         <tr>
-            <th class="px-5 py-3">কাস্টমার প্রোফাইল</th>
-            <th class="px-4 py-3">মোবাইল নম্বর</th>
-            <th class="px-4 py-3">ঠিকানা</th>
-            <th class="px-4 py-3 text-right">বাকি লিমিট</th>
-            <th class="px-4 py-3 text-right">বর্তমান বাকি (Due)</th>
-            <th class="px-5 py-3 text-center">একশন</th>
+            <th>কাস্টমার প্রোফাইল</th>
+            <th>মোবাইল নম্বর</th>
+            <th>ঠিকানা</th>
+            <th class="text-end">বাকি লিমিট</th>
+            <th class="text-end">বর্তমান বাকি</th>
+            <th class="text-center">অ্যাকশন</th>
         </tr>
     </thead>
-    <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+    <tbody>
         {% for c in customers %}
-        <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="px-5 py-3.5">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-xs">
+        <tr>
+            <td>
+                <div class="d-flex align-items-center gap-8">
+                    <span class="w-32 h-32 rounded-circle bg-main-50 text-main-600 d-inline-flex align-items-center justify-content-center fw-bold text-12 flex-shrink-0">
                         {{ c.name|slice:":1"|upper }}
-                    </div>
+                    </span>
                     <div>
-                        <a href="{% url 'customers:statement' c.id %}" class="font-bold text-slate-900 hover:text-emerald-600">
-                            {{ c.name }}
-                        </a>
+                        <a href="{% url 'customers:statement' c.id %}" class="fw-bold text-gray-900 text-decoration-none hover-text-main-600">{{ c.name }}</a>
                         {% if c.name_bn %}
-                        <p class="text-[11px] text-slate-400">{{ c.name_bn }}</p>
+                        <p class="text-11 text-gray-400 mb-0">{{ c.name_bn }}</p>
                         {% endif %}
                     </div>
                 </div>
             </td>
-            <td class="px-4 py-3.5 font-mono text-slate-600 font-semibold">{{ c.phone }}</td>
-            <td class="px-4 py-3.5 text-slate-500 max-w-xs truncate">{{ c.address|default:"-" }}</td>
-            <td class="px-4 py-3.5 text-right font-mono text-slate-500">৳{{ c.credit_limit|floatformat:2 }}</td>
-            <td class="px-4 py-3.5 text-right font-mono">
+            <td class="fw-semibold text-gray-600 text-nowrap">{{ c.phone }}</td>
+            <td class="text-gray-500" style="max-width: 220px;">
+                <span class="d-inline-block text-truncate" style="max-width: 220px;">{{ c.address|default:"-" }}</span>
+            </td>
+            <td class="text-end text-gray-500">৳{{ c.credit_limit|floatformat:2 }}</td>
+            <td class="text-end">
                 {% if c.current_due > 0 %}
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                    ৳{{ c.current_due|floatformat:2 }}
-                </span>
+                <span class="ph-badge ph-badge-danger">৳{{ c.current_due|floatformat:2 }}</span>
                 {% else %}
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    পরিশোধিত (৳0.00)
-                </span>
+                <span class="ph-badge ph-badge-success">পরিশোধিত (৳০.০০)</span>
                 {% endif %}
             </td>
-            <td class="px-5 py-3.5 text-center">
-                <div class="flex items-center justify-center gap-2">
+            <td class="text-center">
+                <div class="d-inline-flex align-items-center justify-content-center flex-wrap gap-6">
                     <a
                         href="sms:{{ c.phone }}?body=Hello%20{{ c.name|urlencode }}%2C%20your%20outstanding%20balance%20is%20BDT%20{{ c.current_due|floatformat:2 }}."
-                        aria-label="{{ c.name }}-কে SMS পাঠান"
-                        title="SMS পাঠান"
-                        class="inline-flex items-center justify-center w-8 h-8 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg transition-colors"
+                        aria-label="{{ c.name }}-কে এসএমএস পাঠান"
+                        title="এসএমএস পাঠান"
+                        class="btn btn-sm rounded-circle w-32 h-32 flex-center p-0 text-main-600 border-gray-100 bg-main-50"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-8 8 2.5-3H18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 1 1.73V20Z" />
-                        </svg>
+                        <i class="ph ph-chat-circle-text"></i>
                     </a>
                     {% if c.current_due > 0 %}
-                    <button 
+                    <button
                         type="button"
                         @click="openCollectModal({ id: '{{ c.id }}', name: '{{ c.name|escapejs }}', phone: '{{ c.phone }}', current_due: '{{ c.current_due }}' })"
-                        class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition-colors flex items-center gap-1 active:scale-95"
+                        class="btn btn-main btn-sm rounded-pill px-12 text-12"
                     >
                         <span>বাকি আদায়</span>
                     </button>
                     {% endif %}
-                    <a href="{% url 'customers:statement' c.id %}" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-[11px] transition-colors">
+                    <a href="{% url 'customers:statement' c.id %}" class="btn btn-outline-gray btn-sm rounded-pill px-12 text-12">
                         স্টেটমেন্ট
                     </a>
                 </div>
@@ -70,12 +64,11 @@
         </tr>
         {% empty %}
         <tr>
-            <td colspan="6" class="px-6 py-12 text-center text-slate-400">
-                <p class="text-sm font-semibold">কোন কাস্টমার পাওয়া যায়নি</p>
-                <p class="text-xs mt-1 text-slate-400">নতুন কাস্টমার যোগ করতে উপরের বাটনে ক্লিক করুন।</p>
+            <td colspan="6" class="text-center py-32 text-gray-400">
+                <p class="text-14 fw-semibold mb-4">কোনো কাস্টমার পাওয়া যায়নি</p>
+                <p class="text-12 mb-0">নতুন কাস্টমার যোগ করতে উপরের বাটনে ক্লিক করুন।</p>
             </td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
-

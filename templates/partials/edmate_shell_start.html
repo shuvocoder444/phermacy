@@ -1,0 +1,42 @@
+{% comment %}
+Edmate app shell start. Pass: active_tab, sidebar, page_title, page_subtitle (optional)
+{% endcomment %}
+<aside class="sidebar pharmacy-sidebar">
+    {% include sidebar with active_tab=active_tab %}
+</aside>
+<div class="side-overlay"></div>
+
+<div class="dashboard-main-wrapper">
+    <div class="top-navbar flex-between gap-16">
+        <div class="flex-align gap-12 min-w-0">
+            <button type="button" class="toggle-btn d-xl-none d-flex text-26 text-gray-500" aria-label="মেনু খুলুন">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="min-w-0">
+                <h1 class="topbar-title">
+                    {% if page_title %}{{ page_title }}{% else %}ফার্মেসি ড্যাশবোর্ড{% endif %}
+                </h1>
+            </div>
+        </div>
+
+        <div class="flex-align gap-12">
+            <a href="{% url 'pos:screen' %}" class="btn btn-main btn-sm rounded-pill d-none d-sm-inline-flex align-items-center gap-2">
+                <i class="ph ph-lightning"></i>
+                <span>পিওএস টার্মিনাল</span>
+            </a>
+            <div class="flex-align gap-8">
+                <span class="w-36 h-36 rounded-circle bg-main-50 text-main-600 flex-center fw-bold text-14 flex-shrink-0">
+                    {% if request.user.first_name %}{{ request.user.first_name|slice:":1"|upper }}{% else %}{{ request.user.username|slice:":1"|upper }}{% endif %}
+                </span>
+                <div class="d-none d-md-block">
+                    <div class="text-13 fw-bold text-gray-900 text-line-1">{% if request.user.first_name %}{{ request.user.first_name }}{% else %}{{ request.user.username }}{% endif %}</div>
+                    <div class="text-11 text-gray-500">{% if request.user.is_superuser %}সুপার এডমিন{% else %}ফার্মেসি এডমিন{% endif %}</div>
+                </div>
+                <a href="{% url 'logout' %}" class="w-36 h-36 rounded-circle bg-danger-50 text-danger-600 flex-center text-18" title="লগআউট" aria-label="লগআউট">
+                    <i class="ph ph-sign-out"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-body">

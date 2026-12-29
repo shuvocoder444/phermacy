@@ -9,9 +9,7 @@
 ">
     <!-- Success Icon Badge -->
     <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-        </svg>
+        <i class="ph ph-check-circle w-8 h-8" aria-hidden="true"></i>
     </div>
 
     <h3 class="text-xl font-black text-white">বিক্রি সফলভাবে সম্পন্ন হয়েছে!</h3>
@@ -37,7 +35,7 @@
         </div>
         {% if invoice.due_amount > 0 %}
         <div class="flex justify-between items-center text-rose-400 font-bold border-t border-slate-800 pt-1.5">
-            <span>নতুন বকেয়া (Due):</span>
+            <span>নতুন বকেয়া:</span>
             <span class="font-mono text-sm">৳{{ invoice.due_amount }}</span>
         </div>
         {% endif %}
@@ -54,18 +52,16 @@
 
     <!-- Controls -->
     <div class="flex items-center justify-center space-x-3 pt-2">
-        <a 
-            href="{% url 'pos:print_receipt' invoice.id %}" 
+        <a
+            href="{% url 'pos:print_receipt' invoice.id %}"
             target="_blank"
             class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer border border-slate-700">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
+            <i class="ph ph-printer w-4 h-4" aria-hidden="true"></i>
             <span>স্লিপ প্রিন্ট</span>
         </a>
-        
-        <button 
-            type="button" 
+
+        <button
+            type="button"
             @click="checkoutModalOpen = false; document.getElementById('customer-phone-input').value = ''; document.getElementById('customer-name-input').value = 'Walk-in Customer'; document.getElementById('discount-percent-input').value = '0.00'; document.getElementById('discount-flat-input').value = '0.00'"
             class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-900/50 transition-all cursor-pointer">
             নতুন বিক্রি (পরবর্তী কাস্টমার) [Enter]

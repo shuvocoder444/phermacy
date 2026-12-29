@@ -4,16 +4,16 @@
 
 {% block content %}
 <div class="min-h-screen bg-white text-slate-800 flex flex-col selection:bg-emerald-500 selection:text-white overflow-y-auto">
-    
+
     <!-- Top Navigation -->
     {% include "partials/public_header.html" with active_nav="home" %}
 
     <!-- Hero Section -->
     <section class="relative pt-16 pb-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-emerald-50/50 via-white to-white">
         <div class="max-w-5xl mx-auto text-center relative z-10 space-y-6">
-            
+
             <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-sm">
-                <span class="flex h-2 w-2 rounded-full bg-emerald-600 animate-ping"></span>
+
                 <span>৪০,০০০+ ঔষধ ডাটাবেস • ভয়েস ও এআই ক্যামেরা স্ক্যানার সাপোর্ট</span>
             </div>
 
@@ -30,14 +30,14 @@
 
             <!-- CTA Buttons -->
             <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="{% url 'login' %}" 
+                <a href="{% url 'login' %}"
                    class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-base shadow-xl shadow-emerald-600/25 flex items-center justify-center space-x-2 transition-all transform hover:scale-105">
-                    <span>🚀</span>
-                    <span>১৪ দিনের ফ্রি ট্রায়ালে শুরু করুন (Start Free Trial)</span>
+                    <span><i class="ph ph-rocket" aria-hidden="true"></i></span>
+                    <span>১৪ দিনের ফ্রি ট্রায়ালে শুরু করুন</span>
                 </a>
-                <a href="{% url 'pos:screen' %}" 
+                <a href="{% url 'pos:screen' %}"
                    class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-300 shadow-sm transition-all flex items-center justify-center space-x-2">
-                    <span>⚡</span>
+                    <span><i class="ph ph-lightning" aria-hidden="true"></i></span>
                     <span>লাইভ POS টার্মিনাল ডেমো</span>
                 </a>
             </div>
@@ -45,19 +45,19 @@
             <!-- Highlights Badges -->
             <div class="pt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto text-xs font-bold text-slate-700">
                 <div class="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center space-x-2">
-                    <span class="text-emerald-600">✓</span>
-                    <span>🎙️ ভয়েস কমান্ড (F3)</span>
+                    <span class="text-emerald-600"><i class="ph ph-check" aria-hidden="true"></i></span>
+                    <span><i class="ph ph-microphone" aria-hidden="true"></i> ভয়েস কমান্ড</span>
                 </div>
                 <div class="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center space-x-2">
-                    <span class="text-cyan-600">✓</span>
-                    <span>📸 ক্যামেরা স্ক্যানার (F6)</span>
+                    <span class="text-cyan-600"><i class="ph ph-check" aria-hidden="true"></i></span>
+                    <span><i class="ph ph-camera" aria-hidden="true"></i> ক্যামেরা স্ক্যানার</span>
                 </div>
                 <div class="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center space-x-2">
-                    <span class="text-emerald-600">✓</span>
+                    <span class="text-emerald-600"><i class="ph ph-check" aria-hidden="true"></i></span>
                     <span>৮০ মিমি থার্মাল প্রিন্ট</span>
                 </div>
                 <div class="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center space-x-2">
-                    <span class="text-emerald-600">✓</span>
+                    <span class="text-emerald-600"><i class="ph ph-check" aria-hidden="true"></i></span>
                     <span>ডিজিটাল বাকি খাতা</span>
                 </div>
             </div>
@@ -84,9 +84,9 @@
                         <span class="text-slate-500 text-sm ml-2">/ প্রতি মাস</span>
                     </div>
                     <ul class="mt-6 space-y-3 text-xs text-slate-600 font-semibold">
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> ১টি POS টার্মিনাল</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> ১০,০০০+ ঔষধ ডাটাবেস</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> ৮০মিমি থার্মাল প্রিন্টিং</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> ১টি POS টার্মিনাল</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> ১০,০০০+ ঔষধ ডাটাবেস</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> ৮০মিমি থার্মাল প্রিন্টিং</li>
                     </ul>
                 </div>
                 <a href="{% url 'pos:screen' %}" class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-center text-sm transition-colors">
@@ -97,7 +97,7 @@
             <!-- Pro -->
             <div class="bg-white rounded-3xl p-8 border-2 border-emerald-500 shadow-xl shadow-emerald-500/10 flex flex-col justify-between space-y-6 relative">
                 <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-md">
-                    সর্বাধিক জনপ্রিয় (Popular)
+                    সর্বাধিক জনপ্রিয়
                 </div>
                 <div>
                     <h3 class="text-xl font-bold text-slate-800">Pro (ভয়েস + ক্যামেরা + SMS)</h3>
@@ -107,10 +107,10 @@
                         <span class="text-slate-500 text-sm ml-2">/ প্রতি মাস</span>
                     </div>
                     <ul class="mt-6 space-y-3 text-xs text-slate-600 font-semibold">
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> ৩টি মাল্টি-কাউন্টার সাপোর্ট</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> 🎙️ ভয়েস ও 📸 ক্যামেরা স্ক্যানার</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> ডিজিটাল বাকি খাতা ও ক্যাশ লেজার</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> FEFO ৩০/৬০/৯০ দিন এক্সপায়ারি এলার্ট</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> ৩টি মাল্টি-কাউন্টার সাপোর্ট</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> <i class="ph ph-microphone" aria-hidden="true"></i> ভয়েস ও <i class="ph ph-camera" aria-hidden="true"></i> ক্যামেরা স্ক্যানার</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> ডিজিটাল বাকি খাতা ও ক্যাশ লেজার</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> FEFO ৩০/৬০/৯০ দিন এক্সপায়ারি এলার্ট</li>
                     </ul>
                 </div>
                 <a href="{% url 'pos:screen' %}" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-center text-sm shadow-lg shadow-emerald-600/25 transition-all">
@@ -129,8 +129,8 @@
                     </div>
                     <ul class="mt-6 space-y-3 text-xs text-slate-600 font-semibold">
                         <li class="flex items-center"><span class="text-emerald-600 mr-2">?</span> Advanced reports and priority support</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> কাস্টম ডোমেইন সাপোর্ট</li>
-                        <li class="flex items-center"><span class="text-emerald-600 mr-2">✓</span> ২৪/৭ ভিআইপি সাপোর্ট</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> কাস্টম ডোমেইন সাপোর্ট</li>
+                        <li class="flex items-center"><span class="text-emerald-600 mr-2"><i class="ph ph-check" aria-hidden="true"></i></span> ২৪/৭ ভিআইপি সাপোর্ট</li>
                     </ul>
                 </div>
                 <a href="{% url 'pos:screen' %}" class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-center text-sm transition-colors">

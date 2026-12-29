@@ -1,119 +1,88 @@
 {% load humanize %}
-<div class="overflow-x-auto">
-    <table class="w-full text-left border-collapse text-xs">
+<div class="ph-table-wrap">
+    <table class="ph-table">
         <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-extrabold uppercase tracking-wider text-[11px]">
-                <th class="py-3 px-4">ওষুধ ও জেনেরিক</th>
-                <th class="py-3 px-3">ব্যাচ নম্বর</th>
-                <th class="py-3 px-3">মেয়াদ</th>
-                <th class="py-3 px-3 text-right">ক্রয়মূল্য</th>
-                <th class="py-3 px-3 text-right">বিক্রয়মূল্য</th>
-                <th class="py-3 px-3 text-center">মজুদ স্টক</th>
-                <th class="py-3 px-4 text-right">মোট মূল্য</th>
-                <th class="py-3 px-3 text-center">অ্যাকশন</th>
+            <tr>
+                <th>ওষুধ ও জেনেরিক</th>
+                <th>ব্যাচ নম্বর</th>
+                <th>মেয়াদ</th>
+                <th class="text-end">ক্রয়মূল্য</th>
+                <th class="text-end">বিক্রয়মূল্য</th>
+                <th class="text-center">মজুদ স্টক</th>
+                <th class="text-end">মোট মূল্য</th>
+                <th class="text-center">অ্যাকশন</th>
             </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100 font-semibold text-slate-700">
+        <tbody>
             {% for batch in page_obj %}
-            <tr class="hover:bg-slate-50/80 transition-colors">
-                <!-- Drug info -->
-                <td class="py-3 px-4">
-                    <div class="flex items-center space-x-2">
-                        <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">
-                            {{ batch.drug.dosage_form.name|default:batch.drug.dosage_form.short_name }}
-                        </span>
+            <tr>
+                <td>
+                    <div class="d-flex align-items-center gap-8">
+                        <span class="ph-badge ph-badge-muted">{{ batch.drug.dosage_form.name|default:batch.drug.dosage_form.short_name }}</span>
                         <div>
-                            <span class="font-extrabold text-slate-900 text-xs sm:text-sm">{{ batch.drug.brand_name }}</span>
-                            <span class="text-[11px] text-slate-500 font-normal">({{ batch.drug.strength }})</span>
-                            <div class="text-[10px] text-slate-400">
-                                {{ batch.drug.generic.name }} • <span class="text-slate-500 font-medium">{{ batch.drug.manufacturer.name }}</span>
+                            <span class="fw-bold text-gray-900">{{ batch.drug.brand_name }}</span>
+                            <span class="text-12 text-gray-500 fw-normal">({{ batch.drug.strength }})</span>
+                            <div class="text-11 text-gray-400">
+                                {{ batch.drug.generic.name }} • <span class="text-gray-500">{{ batch.drug.manufacturer.name }}</span>
                             </div>
                         </div>
                     </div>
                 </td>
 
-                <!-- Batch Number -->
-                <td class="py-3 px-3">
-                    <span class="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-1 rounded-md text-[11px] whitespace-nowrap">
-                        {{ batch.batch_number }}
-                    </span>
+                <td>
+                    <span class="ph-badge ph-badge-muted">{{ batch.batch_number }}</span>
                     {% if batch.supplier_challan_no %}
-                    <div class="text-[10px] text-slate-400 mt-0.5">চালান: {{ batch.supplier_challan_no }}</div>
+                    <div class="text-11 text-gray-400 mt-4">চালান: {{ batch.supplier_challan_no }}</div>
                     {% endif %}
                 </td>
 
-                <!-- Expiry Date & Badge -->
-                <td class="py-3 px-3 whitespace-nowrap">
-                    <div class="font-mono text-slate-800">{{ batch.expiry_date|date:"d M Y" }}</div>
+                <td class="text-nowrap">
+                    <div class="fw-semibold text-gray-800">{{ batch.expiry_date|date:"d M Y" }}</div>
                     {% if batch.expiry_date <= today %}
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200">
-                        ❌ মেয়াদ শেষ
-                    </span>
+                    <span class="ph-badge ph-badge-danger">মেয়াদ শেষ</span>
                     {% elif batch.expiry_date <= expiry_60_days %}
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                        ⚠️ ৬০ দিনের মধ্যে শেষ
-                    </span>
+                    <span class="ph-badge ph-badge-warning">৬০ দিনের মধ্যে শেষ</span>
                     {% else %}
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                        ✓ নিরাপদ
-                    </span>
+                    <span class="ph-badge ph-badge-success">নিরাপদ</span>
                     {% endif %}
                 </td>
 
-                <!-- Purchase Price -->
-                <td class="py-3 px-3 text-right font-mono text-slate-600">
-                    ৳{{ batch.purchase_price|floatformat:2|intcomma }}
-                </td>
+                <td class="text-end text-gray-600">৳{{ batch.purchase_price|floatformat:2|intcomma }}</td>
+                <td class="text-end fw-bold text-gray-900">৳{{ batch.unit_mrp|floatformat:2|intcomma }}</td>
 
-                <!-- MRP -->
-                <td class="py-3 px-3 text-right font-mono font-bold text-slate-900">
-                    ৳{{ batch.unit_mrp|floatformat:2|intcomma }}
-                </td>
-
-                <!-- Stock Qty with color warning -->
-                <td class="py-3 px-3 text-center">
+                <td class="text-center">
                     {% if batch.current_stock == 0 %}
-                    <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 font-extrabold text-xs">
-                        স্টক শেষ (০)
-                    </span>
+                    <span class="ph-badge ph-badge-muted">স্টক শেষ (০)</span>
                     {% elif batch.current_stock <= 15 %}
-                    <span class="inline-flex whitespace-nowrap px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs border border-amber-200">
-                        {{ batch.current_stock|intcomma }} পিস
-                    </span>
+                    <span class="ph-badge ph-badge-warning">{{ batch.current_stock|intcomma }} পিস</span>
                     {% else %}
-                    <span class="inline-flex whitespace-nowrap px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold text-xs border border-emerald-200">
-                        {{ batch.current_stock|intcomma }} পিস
-                    </span>
+                    <span class="ph-badge ph-badge-success">{{ batch.current_stock|intcomma }} পিস</span>
                     {% endif %}
                 </td>
 
-                <!-- Stock Value -->
-                <td class="py-3 px-4 text-right font-mono font-black text-slate-800">
-                    ৳{{ batch.stock_value|floatformat:2|intcomma }}
-                </td>
+                <td class="text-end fw-bold text-gray-900">৳{{ batch.stock_value|floatformat:2|intcomma }}</td>
 
-                <!-- Actions: Edit & Delete -->
-                <td class="py-3 px-3 text-center whitespace-nowrap">
-                    <div class="flex items-center justify-center space-x-1.5">
-                        <!-- Edit Button -->
-                        <button 
+                <td class="text-center text-nowrap">
+                    <div class="d-inline-flex align-items-center gap-6">
+                        <button
                             type="button"
                             hx-get="{% url 'inventory:edit_batch' batch.id %}"
                             hx-target="#global-modal-container"
                             hx-swap="innerHTML"
-                            class="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-all active:scale-95 shadow-xs"
-                            title="স্টক ও ব্যাচ এডিট করুন">
-                            <span class="text-sm">✏️</span>
+                            class="btn btn-outline-main btn-sm rounded-circle w-32 h-32 flex-center p-0"
+                            title="স্টক ও ব্যাচ এডিট করুন"
+                            aria-label="স্টক ও ব্যাচ এডিট করুন">
+                            <i class="ph ph-pencil-simple"></i>
                         </button>
 
-                        <!-- Delete Button with Confirmation Form -->
-                        <form action="{% url 'inventory:delete_batch' batch.id %}" method="POST" onsubmit="return confirm('আপনি কি নিশ্চিত যে \'{{ batch.drug.brand_name|escapejs }}\' (ব্যাচ: {{ batch.batch_number|escapejs }}) ডিলিট করতে চান?');" class="inline">
+                        <form action="{% url 'inventory:delete_batch' batch.id %}" method="POST" onsubmit="return confirm('আপনি কি নিশ্চিত যে \'{{ batch.drug.brand_name|escapejs }}\' (ব্যাচ: {{ batch.batch_number|escapejs }}) ডিলিট করতে চান?');" class="d-inline">
                             {% csrf_token %}
-                            <button 
+                            <button
                                 type="submit"
-                                class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-all active:scale-95 shadow-xs"
-                                title="ব্যাচ ডিলিট করুন">
-                                <span class="text-sm">🗑️</span>
+                                class="btn btn-sm rounded-circle w-32 h-32 flex-center p-0 text-danger-600 border-danger-200 bg-danger-50"
+                                title="ব্যাচ ডিলিট করুন"
+                                aria-label="ব্যাচ ডিলিট করুন">
+                                <i class="ph ph-trash"></i>
                             </button>
                         </form>
                     </div>
@@ -121,10 +90,10 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan="8" class="py-12 text-center text-slate-400">
-                    <div class="text-3xl mb-2">🔍</div>
-                    <p class="font-bold text-slate-600">কোনো ওষুধের স্টক পাওয়া যায়নি</p>
-                    <p class="text-xs">ফিল্টার পরিবর্তন করুন অথবা 'নতুন স্টক যোগ' বাটনে ক্লিক করে স্টক যুক্ত করুন।</p>
+                <td colspan="8" class="text-center py-32 text-gray-400">
+                    <div class="text-32 mb-8"><i class="ph ph-magnifying-glass"></i></div>
+                    <p class="fw-bold text-gray-600 mb-4">কোনো ওষুধের স্টক পাওয়া যায়নি</p>
+                    <p class="text-12 mb-0">ফিল্টার পরিবর্তন করুন অথবা 'নতুন স্টক যোগ' বাটনে ক্লিক করে স্টক যুক্ত করুন।</p>
                 </td>
             </tr>
             {% endfor %}
@@ -132,24 +101,17 @@
     </table>
 </div>
 
-<!-- Pagination Footer -->
 {% if page_obj.has_other_pages %}
-<div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-    <div>
-        পৃষ্ঠা {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} (মোট {{ page_obj.paginator.count }} টি আইটেম)
-    </div>
-    <div class="flex items-center space-x-1.5">
+<div class="p-16 bg-main-50 border-top border-gray-100 d-flex flex-wrap align-items-center justify-content-between gap-8 text-12 text-gray-600">
+    <div>পৃষ্ঠা {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} (মোট {{ page_obj.paginator.count }} টি আইটেম)</div>
+    <div class="d-flex align-items-center gap-8">
         {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if filter_type %}&filter={{ filter_type }}{% endif %}" 
-           class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">
-            পূর্ববর্তী
-        </a>
+        <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if filter_type %}&filter={{ filter_type }}{% endif %}"
+           class="btn btn-outline-gray btn-sm rounded-pill px-16">পূর্ববর্তী</a>
         {% endif %}
         {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if filter_type %}&filter={{ filter_type }}{% endif %}" 
-           class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">
-            পরবর্তী
-        </a>
+        <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if filter_type %}&filter={{ filter_type }}{% endif %}"
+           class="btn btn-outline-gray btn-sm rounded-pill px-16">পরবর্তী</a>
         {% endif %}
     </div>
 </div>

@@ -1,123 +1,106 @@
-<!-- Tenant Pharmacy Admin Desktop & Mobile Sidebar Partial -->
-<aside class="w-full h-full bg-slate-900 text-slate-100 border-r border-slate-800 flex flex-col shrink-0 overflow-hidden font-sans">
-    
-    <!-- Sidebar Header / Pharmacy Branding -->
-    <div class="p-5 border-b border-slate-800 flex items-center justify-between shrink-0">
-        <a href="{% url 'tenant_dashboard:dashboard' %}" class="flex items-center space-x-3 group overflow-hidden">
-            {% if tenant.logo %}<img src="{{ tenant.logo.url }}" alt="{{ tenant.name }} logo" class="w-10 h-10 rounded-2xl object-contain bg-white p-1 shrink-0">{% elif request.tenant.logo %}<img src="{{ request.tenant.logo.url }}" alt="{{ request.tenant.name }} logo" class="w-10 h-10 rounded-2xl object-contain bg-white p-1 shrink-0">{% else %}<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-600/25 shrink-0 group-hover:scale-105 transition-transform">+</div>{% endif %}
-            <div class="truncate">
-                <div class="flex items-center space-x-1.5">
-                    <span class="text-sm font-extrabold tracking-tight text-white truncate">{% if tenant.name %}{{ tenant.name }}{% elif request.tenant.name %}{{ request.tenant.name }}{% else %}ফার্মেসি শাখা{% endif %}</span>
-                </div>
-                <div class="flex items-center space-x-1 text-[11px] text-emerald-400 font-medium truncate">
-                    <span>{% if tenant.name_bn %}{{ tenant.name_bn }}{% elif request.tenant.name_bn %}{{ request.tenant.name_bn }}{% else %}ফার্মেসি শাখা{% endif %}</span>
-                </div>
-            </div>
-        </a>
-
-        <!-- Drawer / Sidebar Close Toggle (Desktop & Mobile) -->
-        <button 
-            type="button" 
-            @click="window.matchMedia('(min-width: 1024px)').matches ? window.toggleDashboardSidebar() : (sidebarOpen = false)" 
-            class="p-1.5 px-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 border border-slate-700 transition-all text-xs font-bold"
-            title="সাইডবার মেনু বন্ধ করুন">
-            <span class="hidden lg:inline">◀</span>
-            <span class="lg:hidden text-sm">&times;</span>
-        </button>
-    </div>
-
-    <!-- Main Navigation Menu -->
-    <nav class="tenant-sidebar-nav flex-1 p-4 space-y-1.5 overflow-y-auto text-xs font-bold">
-        <div class="text-[10px] uppercase font-black tracking-wider text-slate-500 px-3 py-1">
-            ফার্মেসি অপারেশনস
-        </div>
-
-        <!-- 1. Dashboard Overview -->
-        <a href="{% url 'tenant_dashboard:dashboard' %}" {% if active_tab == 'dashboard' %}aria-current="page"{% endif %}
-           class="flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-            <span class="text-base">📊</span>
-            <span>ড্যাশবোর্ড ওভারভিউ</span>
-        </a>
-
-        <!-- 2. POS Terminal -->
-        <a href="{% url 'pos:screen' %}" {% if active_tab == 'pos' %}aria-current="page"{% endif %}
-           class="flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-            <span class="text-base">⚡</span>
-            <span>পিওএস বিক্রয় স্ক্রিন</span>
-        </a>
-
-        <a href="{% url 'tenant_dashboard:sales' %}" {% if active_tab == 'sales' %}aria-current="page"{% endif %} class="flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-            <span class="text-base">🧾</span>
-            <span>সাম্প্রতিক বিক্রয়</span>
-        </a>
-
-        <!-- 3. Inventory & Stock -->
-        <a href="{% url 'inventory:dashboard' %}" {% if active_tab == 'inventory' %}aria-current="page"{% endif %}
-           class="flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-            <span class="text-base">📦</span>
-            <span>ওষুধ স্টক ও ইনভেন্টরি</span>
-        </a>
-
-        <!-- 4. Customers & Due Ledger -->
-        <a href="{% url 'customers:dashboard' %}" {% if active_tab == 'customers' %}aria-current="page"{% endif %}
-           class="flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-            <span class="text-base">👥</span>
-            <span>কাস্টমার ও বাকি খাতা</span>
-        </a>
-
-        <!-- 5. Income & Expense Ledger -->
-        <a href="{% url 'ledger:dashboard' %}" {% if active_tab == 'ledger' %}aria-current="page"{% endif %}
-           class="flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-            <span class="text-base">📒</span>
-            <span>আয়-ব্যয় হিসাব লেজার</span>
-        </a>
-
-        <div class="pt-3 text-[10px] uppercase font-black tracking-wider text-slate-500 px-3 py-1">
-            সেটিংস ও সাবস্ক্রিপশন
-        </div>
-
-        <!-- 6. Subscription & Billing -->
-        <a href="{% url 'tenant_dashboard:subscription' %}" {% if active_tab == 'subscription' %}aria-current="page"{% endif %} class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white transition-all text-left">
-            <span class="text-base">💎</span>
-            <span>সাবস্ক্রিপশন প্ল্যান</span>
-        </a>
-
-        <!-- 7. Pharmacy Settings -->
-        <a href="{% url 'tenant_dashboard:settings' %}" {% if active_tab == 'settings' %}aria-current="page"{% endif %} class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white transition-all text-left">
-            <span class="text-base">⚙️</span>
-            <span>ফার্মেসি প্রোফাইল ও সেটিংস</span>
-        </a>
-
-        <!-- Super Admin switch if user is superuser -->
-        {% if request.user.is_superuser %}
-        <div class="pt-2">
-            <a href="{% url 'saas_admin:dashboard' %}" 
-               class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl bg-indigo-950/60 text-indigo-300 border border-indigo-700/50 hover:bg-indigo-900/60 transition-all">
-                <span class="text-base">👑</span>
-                <span>সুপার এডমিন কন্ট্রোল</span>
-            </a>
-        </div>
+{% comment %}Tenant Pharmacy Sidebar (Edmate style){% endcomment %}
+<div class="sidebar__logo">
+    <a href="{% url 'tenant_dashboard:dashboard' %}">
+        {% if tenant.logo %}
+            <img src="{{ tenant.logo.url }}" alt="{{ tenant.name }}" class="sidebar-brand-logo">
+        {% elif request.tenant.logo %}
+            <img src="{{ request.tenant.logo.url }}" alt="{{ request.tenant.name }}" class="sidebar-brand-logo">
+        {% else %}
+            <span class="sidebar-brand-icon"><i class="ph-fill ph-plus-circle"></i></span>
         {% endif %}
-    </nav>
+        <span>
+            <span class="sidebar-brand-name">{% if tenant.name %}{{ tenant.name }}{% elif request.tenant.name %}{{ request.tenant.name }}{% else %}ফার্মেসি শাখা{% endif %}</span>
+        </span>
+    </a>
+    <button type="button" class="sidebar-close-btn text-gray-500 hover-text-white hover-bg-main-600 text-md w-24 h-24 border border-gray-100 hover-border-main-600 d-xl-none d-flex flex-center rounded-circle position-absolute" aria-label="সাইডবার বন্ধ করুন">
+        <i class="ph ph-x"></i>
+    </button>
+</div>
 
-    <!-- Bottom Profile & Logout -->
-    <div class="p-4 border-t border-slate-800 bg-slate-950/80 shrink-0">
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-800/80 border border-slate-700">
-            <div class="flex items-center space-x-2.5 overflow-hidden">
-                <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm shrink-0">
-                    💊
-                </div>
-                <div class="truncate">
-                    <div class="text-xs font-black text-white truncate">{% if request.user.first_name %}{{ request.user.first_name }}{% else %}{{ request.user.username }}{% endif %}</div>
-                    <div class="text-[10px] text-slate-400 font-medium">ফার্মেসি এডমিন</div>
-                </div>
-            </div>
-            <a href="{% url 'logout' %}" 
-               class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold transition-all shrink-0" 
-               title="লগআউট">
-                <span>🚪</span>
+<div class="sidebar-menu-wrapper overflow-y-auto scroll-sm">
+    <ul class="sidebar-menu">
+        <li class="sidebar-section-label">ফার্মেসি অপারেশনস</li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'dashboard' %}activePage{% endif %}">
+            <a href="{% url 'tenant_dashboard:dashboard' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-squares-four"></i></span>
+                <span class="text">ড্যাশবোর্ড</span>
             </a>
-        </div>
-    </div>
+        </li>
 
-</aside>
+        <li class="sidebar-menu__item {% if active_tab == 'pos' %}activePage{% endif %}">
+            <a href="{% url 'pos:screen' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-lightning"></i></span>
+                <span class="text">পিওএস বিক্রয় স্ক্রিন</span>
+            </a>
+        </li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'sales' %}activePage{% endif %}">
+            <a href="{% url 'tenant_dashboard:sales' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-receipt"></i></span>
+                <span class="text">সাম্প্রতিক বিক্রয়</span>
+            </a>
+        </li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'inventory' %}activePage{% endif %}">
+            <a href="{% url 'inventory:dashboard' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-package"></i></span>
+                <span class="text">ওষুধ স্টক ও ইনভেন্টরি</span>
+            </a>
+        </li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'customers' %}activePage{% endif %}">
+            <a href="{% url 'customers:dashboard' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-users-three"></i></span>
+                <span class="text">কাস্টমার ও বাকি খাতা</span>
+            </a>
+        </li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'ledger' %}activePage{% endif %}">
+            <a href="{% url 'ledger:dashboard' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-book-open"></i></span>
+                <span class="text">আয়-ব্যয় হিসাব লেজার</span>
+            </a>
+        </li>
+
+        <li class="sidebar-section-label">সেটিংস ও সাবস্ক্রিপশন</li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'subscription' %}activePage{% endif %}">
+            <a href="{% url 'tenant_dashboard:subscription' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-diamond"></i></span>
+                <span class="text">সাবস্ক্রিপশন প্ল্যান</span>
+            </a>
+        </li>
+
+        <li class="sidebar-menu__item {% if active_tab == 'settings' %}activePage{% endif %}">
+            <a href="{% url 'tenant_dashboard:settings' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-gear"></i></span>
+                <span class="text">ফার্মেসি প্রোফাইল ও সেটিংস</span>
+            </a>
+        </li>
+
+        {% if request.user.is_superuser %}
+        <li class="sidebar-menu__item superadmin-link">
+            <a href="{% url 'saas_admin:dashboard' %}" class="sidebar-menu__link">
+                <span class="icon"><i class="ph ph-crown"></i></span>
+                <span class="text">সুপার এডমিন কন্ট্রোল</span>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="sidebar-footer">
+    <div class="sidebar-user-card">
+        <div class="flex-align gap-8 overflow-hidden">
+            <span class="sidebar-user-avatar"><i class="ph-fill ph-pill"></i></span>
+            <div class="overflow-hidden">
+                <div class="sidebar-user-name">{% if request.user.first_name %}{{ request.user.first_name }}{% else %}{{ request.user.username }}{% endif %}</div>
+                <div class="sidebar-user-role">ফার্মেসি এডমিন</div>
+            </div>
+        </div>
+        <a href="{% url 'logout' %}" class="sidebar-logout-btn" title="লগআউট" aria-label="লগআউট">
+            <i class="ph ph-sign-out"></i>
+        </a>
+    </div>
+</div>

@@ -1,93 +1,65 @@
 {% extends "base.html" %}
 
-{% block title %}কাস্টমার ও বাকি খাতা (Customer Due Ledger) | PharmaFlow POS{% endblock %}
+{% block title %}কাস্টমার ও বাকি খাতা | {{ tenant.name }}{% endblock %}
 
 {% block content %}
-<div class="flex flex-col lg:flex-row h-screen bg-slate-50 overflow-hidden font-sans text-slate-800 relative" x-data="customerDashboardController()">
+{% include "partials/edmate_shell_start.html" with active_tab="customers" sidebar="partials/tenant_sidebar.html" page_title="কাস্টমার ও বাকি খাতা" %}
 
-    <!-- Mobile Top Navigation Header -->
-    <div class="lg:hidden absolute top-0 left-0 right-0 h-14 bg-white border-b border-slate-200 z-40 flex items-center justify-between px-4 shadow-sm">
-        <div class="flex items-center space-x-3">
-            <button @click="sidebarOpen = true" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 active:scale-95" title="মেনু খুলুন">
-                <span class="text-xl leading-none">☰</span>
-            </button>
-            <div class="flex items-center space-x-2">
-                <span class="text-xl">👥</span>
-                <span class="font-extrabold text-sm text-slate-800">বাকি খাতা</span>
+<div x-data="customerDashboardController()">
+
+    {% if messages %}
+    <div class="d-flex flex-column gap-8 mb-16">
+        {% for message in messages %}
+        <div class="p-12 px-16 rounded-12 border text-13 fw-bold d-flex align-items-center justify-content-between {% if message.tags == 'success' %}bg-success-50 border-success-200 text-success-800{% else %}bg-danger-50 border-danger-200 text-danger-800{% endif %}">
+            <span>{{ message }}</span>
+            <button type="button" class="border-0 bg-transparent text-gray-400 text-18" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- KPI Summary Cards -->
+    <div class="row gy-4 mb-24">
+        <div class="col-md-4">
+            <div class="card ph-card h-100">
+                <div class="card-body d-flex align-items-center justify-content-between gap-12">
+                    <div>
+                        <span class="ph-kpi-label d-block mb-8">মোট কাস্টমার</span>
+                        <h4 class="ph-kpi-value mb-0">{{ total_customers }} <span class="text-13 fw-normal text-gray-400">জন</span></h4>
+                    </div>
+                    <span class="ph-kpi-icon bg-main-50 text-main-600"><i class="ph-fill ph-users-three"></i></span>
+                </div>
             </div>
         </div>
-
-        <button @click="addCustomerModal = true" class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-sm">
-            + নতুন
-        </button>
+        <div class="col-md-4">
+            <div class="card ph-card h-100">
+                <div class="card-body d-flex align-items-center justify-content-between gap-12">
+                    <div>
+                        <span class="ph-kpi-label d-block mb-8">মোট অনাদায়ী বাকি</span>
+                        <h4 class="ph-kpi-value text-danger-600 mb-0">৳{{ total_due|floatformat:2 }}</h4>
+                    </div>
+                    <span class="ph-kpi-icon bg-danger-50 text-danger-600"><i class="ph-fill ph-warning"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card ph-card h-100">
+                <div class="card-body d-flex align-items-center justify-content-between gap-12">
+                    <div>
+                        <span class="ph-kpi-label d-block mb-8">আজকের বাকি আদায়</span>
+                        <h4 class="ph-kpi-value text-success-600 mb-0">৳{{ collected_today|floatformat:2 }}</h4>
+                    </div>
+                    <span class="ph-kpi-icon bg-success-50 text-success-600"><i class="ph-fill ph-money"></i></span>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Mobile Drawer Overlay Backdrop -->
-    <div x-show="sidebarOpen" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 lg:hidden" @click="sidebarOpen = false" x-cloak x-transition.opacity></div>
-
-    <!-- Mobile Drawer Container -->
-    <div x-show="sidebarOpen" x-cloak class="fixed inset-y-0 left-0 z-50 w-72 lg:hidden">
-        {% include "partials/tenant_sidebar.html" with active_tab="customers" %}
-    </div>
-
-    <!-- Desktop Sidebar -->
-    <div class="dashboard-sidebar-wrapper hidden lg:block shrink-0 h-screen">
-        {% include "partials/tenant_sidebar.html" with active_tab="customers" %}
-    </div>
-
-    <!-- Main Content Area -->
-    <main class="flex-1 min-h-0 flex flex-col overflow-hidden pt-14 lg:pt-0">
-        <!-- Top Bar (Desktop) -->
-        <header class="hidden lg:flex h-16 bg-white border-b border-slate-200 px-8 items-center justify-between shrink-0">
-            <div>
-                <h2 class="text-lg font-bold text-slate-900">কাস্টমার ও বাকি খাতা (Baki Khata Ledger)</h2>
-                <p class="text-xs text-slate-500">গ্রাহকের বাকির হিসাব, পরিশোধ আদায় ও লেজার স্টেটমেন্ট</p>
-            </div>
-
-            <button @click="addCustomerModal = true" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-sm transition-colors active:scale-95">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                </svg>
-                <span>নতুন কাস্টমার যোগ করুন</span>
-            </button>
-        </header>
-
-        <!-- KPI Summary Cards -->
-        <section class="p-4 sm:p-6 pb-0 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 shrink-0">
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">মোট কাস্টমার</p>
-                    <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">{{ total_customers }} <span class="text-xs text-slate-400 font-normal">জন</span></h3>
-                </div>
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">
-                    👥
-                </div>
-            </div>
-
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] sm:text-xs font-bold text-rose-500 uppercase tracking-wider">মোট অনাদায়ী বাকি</p>
-                    <h3 class="text-xl sm:text-2xl font-black text-rose-600 mt-1 font-mono">৳{{ total_due|floatformat:2 }}</h3>
-                </div>
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg">
-                    ⚠️
-                </div>
-            </div>
-
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-sm flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] sm:text-xs font-bold text-emerald-600 uppercase tracking-wider">আজকের বাকি আদায়</p>
-                    <h3 class="text-xl sm:text-2xl font-black text-emerald-600 mt-1 font-mono">৳{{ collected_today|floatformat:2 }}</h3>
-                </div>
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
-                    💵
-                </div>
-            </div>
-        </section>
-
-        <!-- Search & Filter Controls -->
-        <div class="p-4 sm:p-6 pb-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
-            <div class="flex-1 max-w-md relative">
+    <!-- Search & Actions -->
+    <div class="card ph-card mb-24">
+        <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-12">
+            <div class="position-relative flex-grow-1 w-100" style="max-width: 440px;">
+                <span class="position-absolute top-50 start-0 translate-middle-y ps-12 text-gray-400"><i class="ph ph-magnifying-glass"></i></span>
                 <input
                     type="text"
                     name="q"
@@ -96,43 +68,40 @@
                     hx-trigger="keyup changed delay:300ms"
                     hx-target="#customer-table-container"
                     placeholder="নাম বা মোবাইল নম্বর দিয়ে খুঁজুন..."
-                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 pl-10 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
-                />
-                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
+                    class="form-control ps-36 rounded-pill border-gray-100 bg-main-50"
+                    autocomplete="off">
             </div>
 
-            <div class="flex items-center gap-2">
-                <a href="{% url 'customers:dashboard' %}?filter=all" class="flex-1 sm:flex-initial text-center px-3 py-2 rounded-xl text-xs font-bold {% if filter_due == 'all' %}bg-slate-900 text-white{% else %}bg-white border border-slate-200 text-slate-600 hover:bg-slate-50{% endif %}">
-                    সকল
-                </a>
-                <a href="{% url 'customers:dashboard' %}?filter=due_only" class="flex-1 sm:flex-initial text-center px-3 py-2 rounded-xl text-xs font-bold {% if filter_due == 'due_only' %}bg-rose-600 text-white{% else %}bg-white border border-slate-200 text-rose-600 hover:bg-rose-50{% endif %}">
-                    বাকি আছে
-                </a>
+            <div class="ph-page-actions">
+                <a href="{% url 'customers:dashboard' %}?filter=all" class="btn btn-sm rounded-pill px-16 {% if filter_due == 'all' %}btn-main{% else %}btn-outline-gray{% endif %}">সকল</a>
+                <a href="{% url 'customers:dashboard' %}?filter=due_only" class="btn btn-sm rounded-pill px-16 {% if filter_due == 'due_only' %}btn-main{% else %}btn-outline-gray{% endif %}">বাকি আছে</a>
+                <button type="button" @click="addCustomerModal = true" class="btn btn-main btn-sm rounded-pill px-20">
+                    <i class="ph ph-plus"></i>
+                    <span>নতুন কাস্টমার যোগ করুন</span>
+                </button>
             </div>
         </div>
+    </div>
 
-        <!-- Customer List Table -->
-        <div class="flex-1 min-h-0 px-4 sm:px-6 pb-6 overflow-y-auto">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="customer-table-container">
-                {% include "customers/partials/customer_table.html" %}
-            </div>
+    <!-- Customer List Table -->
+    <div class="card ph-card overflow-hidden">
+        <div id="customer-table-container" class="ph-table-wrap">
+            {% include "customers/partials/customer_table.html" %}
         </div>
-    </main>
+    </div>
 
     <!-- Modal: Add New Customer -->
     <div x-show="addCustomerModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" x-cloak>
         <div @click.away="addCustomerModal = false" class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 pb-safe max-h-[90dvh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                 <h3 class="text-sm font-bold text-slate-900">নতুন কাস্টমার নিবন্ধন</h3>
-                <button @click="addCustomerModal = false" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+                <button type="button" @click="addCustomerModal = false" class="text-slate-400 hover:text-slate-600 font-bold text-lg" aria-label="বন্ধ করুন">&times;</button>
             </div>
             <form action="{% url 'customers:add' %}" method="POST" class="mt-4 space-y-4">
                 {% csrf_token %}
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">গ্রাহকের নাম *</label>
-                    <input type="text" name="name" required placeholder="যেমন: Md. Rahim" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <input type="text" name="name" required placeholder="যেমন: মো. রহিম" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর (১১ ডিজিট) *</label>
@@ -164,26 +133,20 @@
     <div x-show="collectDueModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 select-none" x-cloak>
         <div @click.away="if(!isSubmittingDue) collectDueModal = false" class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 pb-safe max-h-[90dvh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">বাকি টাকা আদায় (Due Collection)</h3>
-                    <p class="text-xs text-slate-500 font-semibold" x-text="selectedCustomer.name + ' (' + selectedCustomer.phone + ')'"></p>
-                </div>
-                <button type="button" @click="collectDueModal = false" class="text-slate-400 hover:text-slate-600 font-bold text-lg leading-none">&times;</button>
+                <h3 class="text-sm font-extrabold text-slate-900">বাকি টাকা আদায়</h3>
+                <button type="button" @click="collectDueModal = false" class="text-slate-400 hover:text-slate-600 font-bold text-lg leading-none" aria-label="বন্ধ করুন">&times;</button>
             </div>
 
-            <!-- Error Banner -->
             <div x-show="dueErrorMsg" x-cloak class="my-3 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl flex items-center justify-between">
                 <span x-text="dueErrorMsg"></span>
                 <span class="cursor-pointer font-black" @click="dueErrorMsg = ''">&times;</span>
             </div>
 
-            <!-- Success Banner -->
             <div x-show="dueSuccessMsg" x-cloak class="my-3 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-xl flex items-center justify-between">
                 <span x-text="dueSuccessMsg"></span>
-                <span>✓</span>
+                <span><i class="ph ph-check" aria-hidden="true"></i></span>
             </div>
 
-            <!-- Current Due Banner -->
             <div class="my-4 p-3.5 bg-rose-50 border border-rose-100 rounded-2xl flex items-center justify-between">
                 <span class="text-xs font-bold text-rose-700">বর্তমান অনাদায়ী বাকি:</span>
                 <span class="text-lg font-black text-rose-700 font-mono" x-text="'৳' + Number(selectedCustomer.current_due || 0).toFixed(2)"></span>
@@ -193,56 +156,53 @@
                 {% csrf_token %}
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">আদায়কৃত টাকার পরিমাণ (৳) *</label>
-                    <input 
-                        type="number" 
-                        step="0.01" 
+                    <input
+                        type="number"
+                        step="0.01"
                         id="collect-due-amount-input"
                         x-model="collectionAmount"
-                        required 
+                        required
                         min="1"
                         class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-base font-black font-mono text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all shadow-sm">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">পেমেন্ট মাধ্যম *</label>
-                    <select 
+                    <select
                         x-model="paymentMethod"
                         class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all cursor-pointer">
-                        <option value="CASH">ক্যাশ (Cash)</option>
-                        <option value="BKASH">বিকাশ (bKash)</option>
-                        <option value="NAGAD">নগদ (Nagad)</option>
-                        <option value="ROCKET">রকেট (Rocket)</option>
-                        <option value="BANK">ব্যাংক ট্রান্সফার (Bank)</option>
+                        <option value="CASH">নগদ টাকা</option>
+                        <option value="BKASH">বিকাশ</option>
+                        <option value="NAGAD">নগদ</option>
+                        <option value="ROCKET">রকেট</option>
+                        <option value="BANK">ব্যাংক ট্রান্সফার</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">ট্রানজেকশন আইডি / রেফারেন্স</label>
-                    <input 
-                        type="text" 
+                    <input
+                        type="text"
                         x-model="trxId"
-                        placeholder="যেমন: 9J3K8L2..." 
+                        placeholder="যেমন: 9J3K8L2..."
                         class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all">
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-                    <button 
-                        type="button" 
+                    <button
+                        type="button"
                         :disabled="isSubmittingDue"
-                        @click="collectDueModal = false" 
+                        @click="collectDueModal = false"
                         class="px-4 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs hover:bg-slate-200 transition-colors">
                         বাতিল
                     </button>
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         :disabled="isSubmittingDue"
                         class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs shadow-md shadow-emerald-600/25 active:scale-95 flex items-center gap-1.5 transition-all cursor-pointer">
                         <span x-show="!isSubmittingDue">আদায় সম্পন্ন করুন</span>
                         <span x-show="isSubmittingDue" class="flex items-center gap-1.5">
-                            <svg class="animate-spin h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
+                            <i class="ph ph-spinner animate-spin h-3.5 w-3.5 text-white" aria-hidden="true"></i>
                             <span>প্রসেসিং হচ্ছে...</span>
                         </span>
                     </button>
@@ -255,7 +215,6 @@
 <script>
 function customerDashboardController() {
     return {
-        sidebarOpen: false,
         addCustomerModal: false,
         collectDueModal: false,
         selectedCustomer: { id: '', name: '', phone: '', current_due: 0 },
@@ -350,4 +309,6 @@ function customerDashboardController() {
     };
 }
 </script>
+
+{% include "partials/edmate_shell_end.html" %}
 {% endblock %}

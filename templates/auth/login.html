@@ -10,7 +10,7 @@
 
     <!-- Main Content Area with Login Form -->
     <main class="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 relative z-10">
-        
+
         <!-- Decorative Ambient Background Gradient -->
         <div class="absolute inset-0 bg-gradient-to-b from-emerald-50/60 via-transparent to-transparent pointer-events-none"></div>
 
@@ -19,7 +19,7 @@
             <!-- Title & Subtitle -->
             <div class="text-center space-y-2">
                 <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-sm">
-                    <span class="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse"></span>
+
                     <span>ফার্মেসি ম্যানেজমেন্ট ও ক্লাউড পিওএস পোর্টাল</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -42,13 +42,13 @@
 
             <!-- Login Card -->
             <div class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 space-y-6" x-data="{ showPass: false }">
-                
+
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <h2 class="text-base font-extrabold text-slate-800">অ্যাকাউন্টে প্রবেশ করুন</h2>
                         <p class="text-[11px] text-slate-400">সুপার এডমিন অথবা ফার্মেসি ওনার আইডি</p>
                     </div>
-                    <span class="text-2xl">🔐</span>
+                    <span class="text-2xl"><i class="ph ph-lock-key" aria-hidden="true"></i></span>
                 </div>
 
                 <form method="POST" action="{% url 'login' %}" class="space-y-4 text-xs">
@@ -59,14 +59,14 @@
                     <div class="space-y-1.5">
                         <label class="block font-bold text-slate-700">ইউজারনেম / মোবাইল নম্বর <span class="text-rose-500">*</span></label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm">👤</span>
-                            <input 
-                                type="text" 
-                                name="username" 
-                                value="{{ username|default:'' }}" 
-                                required 
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm"><i class="ph ph-user" aria-hidden="true"></i></span>
+                            <input
+                                type="text"
+                                name="username"
+                                value="{{ username|default:'' }}"
+                                required
                                 autofocus
-                                placeholder="যেমন: admin বা আপনার মোবাইল নম্বর" 
+                                placeholder="যেমন: admin বা আপনার মোবাইল নম্বর"
                                 class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold text-xs focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                         </div>
                     </div>
@@ -75,30 +75,30 @@
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label class="block font-bold text-slate-700">পাসওয়ার্ড <span class="text-rose-500">*</span></label>
-                            <button 
-                                type="button" 
-                                @click="showPass = !showPass" 
+                            <button
+                                type="button"
+                                @click="showPass = !showPass"
                                 class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 transition-colors">
-                                <span x-text="showPass ? 'গোপন করুন' : 'দেখান 👁️'"></span>
+                                <span x-text="showPass ? 'গোপন করুন' : 'দেখান'"></span>
                             </button>
                         </div>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm">🔒</span>
-                            <input 
-                                :type="showPass ? 'text' : 'password'" 
-                                name="password" 
-                                required 
-                                placeholder="••••••••" 
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm"><i class="ph ph-lock" aria-hidden="true"></i></span>
+                            <input
+                                :type="showPass ? 'text' : 'password'"
+                                name="password"
+                                required
+                                placeholder="••••••••"
                                 class="w-full pl-10 pr-10 py-3 rounded-2xl bg-slate-50/80 border border-slate-200 focus:border-emerald-500 focus:bg-white text-slate-900 placeholder-slate-400 font-semibold text-xs focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all">
                         </div>
                     </div>
 
                     <!-- Submit Button -->
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-700/25 transition-all active:scale-[0.98] flex items-center justify-center space-x-2">
                         <span>লগইন করুন</span>
-                        <span class="text-base leading-none">➔</span>
+                        <span class="text-base leading-none"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
                     </button>
                 </form>
 
@@ -109,7 +109,7 @@
                         <a href="{% url 'register' %}" class="text-emerald-600 font-extrabold hover:underline ml-1">১৪ দিনের ফ্রি ট্রায়াল শুরু করুন</a>
                     </div>
                     <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
-                        <span>🛡️</span>
+                        <span><i class="ph ph-shield-check" aria-hidden="true"></i></span>
                         <span>১০০% ডেটা আইসোলেশন ও এন্ড-টু-এন্ড সুরক্ষিত মাল্টি-টেন্যান্ট সিস্টেম</span>
                     </div>
                 </div>
@@ -118,7 +118,7 @@
             <!-- Help / Hotline Note -->
             <div class="text-center space-y-1 text-xs text-slate-500">
                 <p>নতুন ফার্মেসি সাবস্ক্রিপশন বা পাসওয়ার্ড রিসেট করতে হেল্পলাইনে কল করুন:</p>
-                <p class="font-bold text-slate-700">📞 হটলাইন: +880 1899-112233 • ✉️ support@webkoders.com</p>
+                <p class="font-bold text-slate-700"><i class="ph ph-phone" aria-hidden="true"></i> হটলাইন: +880 1899-112233 • <i class="ph ph-envelope-simple" aria-hidden="true"></i> support@webkoders.com</p>
             </div>
         </div>
     </main>

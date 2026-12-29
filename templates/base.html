@@ -1,7 +1,7 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="bn" class="h-full bg-slate-50 text-slate-800">
+<html lang="bn">
 <head>
-    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -11,186 +11,54 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="PharmaFlow">
     <meta name="theme-color" content="#ffffff">
-    <title>{% block title %}PharmaFlow SaaS - Bangladesh Retail Pharmacy POS{% endblock %}</title>
+    <title>{% block title %}PharmaFlow - ফার্মেসি ম্যানেজমেন্ট{% endblock %}</title>
 
+    <link rel="shortcut icon" href="{% static 'edmate/images/logo/favicon.png' %}">
     <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    {% block edmate_head %}
+    <link rel="stylesheet" href="{% static 'edmate/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'edmate/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'edmate/css/pharmacy-edmate.css' %}">
+    {% endblock %}
+
     <script src="{% static 'js/htmx-1.9.10.min.js' %}"></script>
     <script defer src="{% static 'js/alpine-3.13.3.min.js' %}"></script>
+    {% block edmate_icons %}
+    <script src="{% static 'edmate/js/phosphor-icon.js' %}"></script>
+    {% endblock %}
 
     <script>
         document.addEventListener('htmx:configRequest', (event) => {
             event.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
         });
     </script>
-
     <style>
         [x-cloak] { display: none !important; }
-        body { font-family: 'Inter', 'Noto Sans Bengali', sans-serif; }
-        html, body { -webkit-overflow-scrolling: touch; }
-        html { min-height: 100%; }
-        body { min-width: 320px; max-width: 100%; overflow-x: hidden; }
-        *, *::before, *::after { box-sizing: border-box; }
-        img, video, canvas, svg { max-width: 100%; }
-        input, select, textarea, button { min-width: 0; max-width: 100%; }
-        .h-screen { height: 100vh; height: 100dvh; }
-        .pos-terminal { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
-        .overflow-x-auto { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: #f8fafc; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        button, a, input, select { touch-action: manipulation; }
         .htmx-indicator { display: none; }
         .htmx-request .htmx-indicator { display: inline-block; }
         .htmx-request.htmx-indicator { display: inline-block; }
         .page-loading-bar { transform: scaleX(0); }
         .htmx-request .page-loading-bar { animation: page-loading 1.1s ease-in-out infinite alternate; }
         @keyframes page-loading { from { transform: scaleX(.08); } to { transform: scaleX(.82); } }
-        @media (min-width: 1024px) {
-            body.dashboard-sidebar-collapsed .dashboard-sidebar-wrapper { display: none !important; }
-            .dashboard-layout-container {
-                height: 100vh !important;
-                height: 100dvh !important;
-                max-height: 100vh !important;
-                overflow: hidden !important;
-                display: flex !important;
-                flex-direction: row !important;
-                width: 100% !important;
-            }
-            .dashboard-sidebar-wrapper {
-                width: 18rem !important;
-                height: 100vh !important;
-                height: 100dvh !important;
-                max-height: 100vh !important;
-                flex-shrink: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                position: static !important;
-                overflow: hidden !important;
-                z-index: 30 !important;
-            }
-            .dashboard-sidebar-wrapper aside {
-                height: 100% !important;
-                max-height: 100% !important;
-            }
-            .dashboard-main-content {
-                flex: 1 1 0% !important;
-                min-width: 0 !important;
-                min-height: 0 !important;
-                height: 100vh !important;
-                height: 100dvh !important;
-                max-height: 100vh !important;
-                overflow-y: auto !important;
-                overflow-x: hidden !important;
-                -webkit-overflow-scrolling: touch !important;
-                display: flex !important;
-                flex-direction: column !important;
-            }
-        }
-        @media (max-width: 1023.98px) {
-            .dashboard-layout-container {
-                min-height: 100vh !important;
-                display: flex !important;
-                flex-direction: column !important;
-                width: 100% !important;
-                overflow: visible !important;
-            }
-            .dashboard-sidebar-wrapper {
-                display: none !important;
-            }
-            .dashboard-main-content {
-                flex: 1 1 auto !important;
-                min-width: 0 !important;
-                height: auto !important;
-                overflow: visible !important;
-                display: flex !important;
-                flex-direction: column !important;
-            }
-        }
-        .tenant-sidebar-nav { overflow-anchor: none; scroll-behavior: smooth; }
-        .tenant-sidebar-nav a[aria-current="page"] {
-            background: #059669;
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 10px 15px -3px rgb(5 150 105 / 30%);
-            font-weight: 900;
-        }
-        #dashboard-sidebar-reopen { display: none !important; }
-        @media (max-width: 767px) {
-            .pos-mobile-bottom-bar { padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
-            input, select, textarea { font-size: 16px !important; }
-        }
-        @media (max-width: 360px) {
-            .pos-terminal .mobile-optional-action { display: none; }
-        }
     </style>
 </head>
-<body class="h-full flex flex-col antialiased" hx-boost="true">
+<body class="pharmacy-body" hx-boost="true">
     <div class="page-loading-bar fixed inset-x-0 top-0 z-[100] h-1 bg-emerald-500 origin-left scale-x-0 transition-transform duration-200 htmx-indicator" aria-hidden="true"></div>
-    <button id="dashboard-sidebar-reopen" type="button" onclick="window.toggleDashboardSidebar()" class="fixed left-0 top-1/2 z-[80] -translate-y-1/2 items-center justify-center rounded-r-xl bg-slate-900 px-3 py-4 text-white shadow-xl hover:bg-emerald-700" style="display:none" aria-label="সাইডবার দেখান" title="সাইডবার দেখান">☰</button>
 
-    <!-- Navbar block if needed -->
-    {% block navbar %}{% endblock %}
-
-    <!-- Main Content -->
     {% block content %}{% endblock %}
 
-    <!-- Global scripts -->
     {% block extra_scripts %}{% endblock %}
+
+    {% block edmate_scripts %}
+    <script src="{% static 'edmate/js/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'edmate/js/boostrap.bundle.min.js' %}"></script>
+    <script src="{% static 'edmate/js/pharmacy-ui.js' %}"></script>
+    {% endblock %}
 
     <script>
     (() => {
-        const hasSidebar = () => Boolean(document.querySelector('.dashboard-sidebar-wrapper'));
-        const keepActiveSidebarItemVisible = () => {
-            document.querySelectorAll('.tenant-sidebar-nav').forEach(nav => {
-                const active = nav.querySelector('a[aria-current="page"]');
-                if (!active || nav.clientHeight === 0) return;
-                const navRect = nav.getBoundingClientRect();
-                const itemRect = active.getBoundingClientRect();
-                if (itemRect.bottom > navRect.bottom) {
-                    nav.scrollTo({ top: nav.scrollTop + itemRect.bottom - navRect.bottom + 8, behavior: 'smooth' });
-                } else if (itemRect.top < navRect.top) {
-                    nav.scrollTo({ top: nav.scrollTop - navRect.top + itemRect.top - 8, behavior: 'smooth' });
-                }
-            });
-        };
-        const syncSidebar = () => {
-            const isCollapsed = hasSidebar() && document.body.classList.contains('dashboard-sidebar-collapsed');
-            if (!hasSidebar()) document.body.classList.remove('dashboard-sidebar-collapsed');
-            let reopen = document.getElementById('dashboard-sidebar-reopen');
-            if (hasSidebar() && !reopen) {
-                reopen = document.createElement('button');
-                reopen.id = 'dashboard-sidebar-reopen';
-                reopen.type = 'button';
-                reopen.textContent = '☰';
-                reopen.setAttribute('aria-label', 'Show sidebar');
-                reopen.title = 'Show sidebar';
-                reopen.addEventListener('click', () => window.toggleDashboardSidebar());
-            }
-            const header = [...document.querySelectorAll('header')].find(item =>
-                getComputedStyle(item).display !== 'none' && !item.closest('.dashboard-sidebar-wrapper')
-            );
-            if (hasSidebar() && header && reopen && !header.contains(reopen)) {
-                const first = header.firstElementChild;
-                const group = document.createElement('div');
-                group.className = 'flex min-w-0 items-center gap-3';
-                header.insertBefore(group, first);
-                group.appendChild(reopen);
-                if (first) group.appendChild(first);
-                reopen.className = 'shrink-0 h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
-            }
-            if (reopen) reopen.style.setProperty('display', isCollapsed && header ? 'inline-flex' : 'none', 'important');
-            keepActiveSidebarItemVisible();
-            window.dispatchEvent(new CustomEvent('dashboard-sidebar-state', { detail: { collapsed: isCollapsed } }));
-        };
-        window.toggleDashboardSidebar = () => {
-            if (!hasSidebar()) return;
-            const collapsed = !document.body.classList.contains('dashboard-sidebar-collapsed');
-            document.body.classList.toggle('dashboard-sidebar-collapsed', collapsed);
-            syncSidebar();
-            window.dispatchEvent(new CustomEvent('dashboard-sidebar-state', { detail: { collapsed } }));
-        };
         window.loadPosPopularDrugs = () => {
             const cards = document.getElementById('popular-drug-cards');
             if (!cards || !window.htmx || cards.dataset.loading === 'true') return;
@@ -202,14 +70,8 @@
             htmx.ajax('GET', url.toString(), { target: cards, swap: 'innerHTML' });
         };
 
-        if (!window.dashboardSidebarEventsInstalled) {
-            document.addEventListener('htmx:beforeSwap', event => {
-                if (event.detail.target === document.body) {
-                    document.body.classList.remove('dashboard-sidebar-collapsed');
-                }
-            });
+        if (!window.pharmacyGlobalEventsInstalled) {
             document.addEventListener('htmx:afterSettle', event => {
-                syncSidebar();
                 if (event.detail.target === document.body) {
                     window.dispatchEvent(new CustomEvent('close-stock-in'));
                     window.loadPosPopularDrugs?.();
@@ -218,9 +80,8 @@
                     });
                 }
             });
-            window.dashboardSidebarEventsInstalled = true;
+            window.pharmacyGlobalEventsInstalled = true;
         }
-        syncSidebar();
     })();
     </script>
 </body>

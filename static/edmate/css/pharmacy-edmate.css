@@ -1,0 +1,569 @@
+/* =====================================================================
+   PharmaFlow - Edmate theme bridge
+   Loaded after app.css (Tailwind legacy) and Edmate main.css.
+   Keeps legacy Tailwind screens working and adds Edmate layout polish.
+   ===================================================================== */
+
+:root {
+    --ph-font: 'Inter', 'Noto Sans Bengali', 'Roboto', 'Urbanist', sans-serif;
+}
+
+html, body {
+    min-height: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.pharmacy-body {
+    font-family: var(--ph-font);
+    background-color: hsl(var(--main-50));
+    color: #1e293b;
+    margin: 0;
+    min-width: 320px;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6,
+.card-title, th, .ph-kpi-label, .topbar-title, .sidebar-brand-name,
+.sidebar-user-name, .ph-table thead th {
+    font-family: var(--ph-font);
+    color: #000000 !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, svg { max-width: 100%; }
+input, select, textarea, button { min-width: 0; max-width: 100%; }
+button, a, input, select { touch-action: manipulation; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f8fafc; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ---------------------------------------------------------------
+   Sidebar (Edmate look, fixed on desktop, drawer on mobile)
+   --------------------------------------------------------------- */
+.sidebar.pharmacy-sidebar,
+.pharmacy-sidebar {
+    width: 264px;
+    position: fixed;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-right: 1px solid #eef1f6;
+    z-index: 40;
+}
+
+.pharmacy-sidebar .sidebar__logo {
+    flex-shrink: 0;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pharmacy-sidebar .sidebar__logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0f172a;
+}
+
+.pharmacy-sidebar .sidebar-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    background: linear-gradient(135deg, hsl(var(--main)), hsl(var(--main-two)));
+    box-shadow: 0 8px 18px -6px hsl(var(--main) / .45);
+}
+
+.pharmacy-sidebar .sidebar-brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    padding: 3px;
+    flex-shrink: 0;
+}
+
+.pharmacy-sidebar .sidebar-brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    display: block;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pharmacy-sidebar .sidebar-brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: hsl(var(--main-two));
+    display: block;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pharmacy-sidebar .sidebar-menu-wrapper {
+    flex: 1 1 auto;
+    max-height: none !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 14px;
+}
+
+.pharmacy-sidebar .sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pharmacy-sidebar .sidebar-menu__item:not(:last-child) {
+    margin-block-end: 6px;
+}
+
+.pharmacy-sidebar .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    padding: 14px 12px 6px;
+}
+
+.pharmacy-sidebar .sidebar-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.pharmacy-sidebar .sidebar-menu__link .icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.pharmacy-sidebar .sidebar-menu__link:hover {
+    background: hsl(var(--main-50));
+    color: hsl(var(--main-600));
+}
+
+.pharmacy-sidebar .sidebar-menu__link:hover .icon {
+    color: hsl(var(--main-600));
+}
+
+.pharmacy-sidebar .sidebar-menu__item.activePage .sidebar-menu__link {
+    background: hsl(var(--main));
+    color: #fff;
+    transform: none;
+    box-shadow: 0 10px 18px -8px hsl(var(--main) / .55);
+    font-weight: 700;
+}
+
+.pharmacy-sidebar .sidebar-menu__item.activePage .sidebar-menu__link .icon {
+    color: #fff;
+}
+
+.pharmacy-sidebar .sidebar-menu__item.superadmin-link .sidebar-menu__link {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.pharmacy-sidebar .sidebar-footer {
+    flex-shrink: 0;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid #f1f5f9;
+    background: #fff;
+}
+
+.pharmacy-sidebar .sidebar-user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+}
+
+.pharmacy-sidebar .sidebar-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: hsl(var(--main-50));
+    color: hsl(var(--main-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.pharmacy-sidebar .sidebar-user-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pharmacy-sidebar .sidebar-user-role {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.pharmacy-sidebar .sidebar-logout-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color .18s ease;
+}
+
+.pharmacy-sidebar .sidebar-logout-btn:hover {
+    background: #ffe4e6;
+}
+
+.side-overlay {
+    z-index: 39;
+}
+
+.sidebar-close-btn {
+    z-index: 2;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 1199.98px) {
+    .pharmacy-sidebar .sidebar-menu-wrapper {
+        max-height: none !important;
+    }
+}
+
+/* ---------------------------------------------------------------
+   Main wrapper + topbar
+   --------------------------------------------------------------- */
+.dashboard-main-wrapper {
+    margin-inline-start: 264px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: hsl(var(--main-50));
+    transition: margin-inline-start .2s linear;
+}
+
+.top-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid #eef1f6;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 64px;
+}
+
+.top-navbar .topbar-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.25;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-navbar .topbar-subtitle,
+.topbar-subtitle,
+.sidebar-brand-sub {
+    display: none !important;
+}
+
+.dashboard-body {
+    flex: 1 1 auto;
+    padding: 22px 24px 40px;
+    min-width: 0;
+}
+
+@media screen and (max-width: 1199.98px) {
+    .dashboard-main-wrapper {
+        margin-inline-start: 0;
+    }
+}
+
+@media screen and (max-width: 767.98px) {
+    .top-navbar {
+        padding: 10px 14px;
+        min-height: 58px;
+    }
+    .top-navbar .topbar-title {
+        font-size: 14px;
+    }
+    .top-navbar .topbar-subtitle {
+        display: none;
+    }
+    .dashboard-body {
+        padding: 14px 12px calc(28px + env(safe-area-inset-bottom));
+    }
+}
+
+/* ---------------------------------------------------------------
+   Edmate cards / tables used by redesigned pages
+   --------------------------------------------------------------- */
+.card.ph-card {
+    border: 1px solid #eef1f6;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 6px 18px -14px rgba(15, 23, 42, .22);
+}
+
+.card.ph-card .card-body {
+    padding: 20px;
+}
+
+.ph-kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.ph-kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.ph-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.ph-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ph-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ph-table thead th {
+    background: #f8fafc;
+    color: #000000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef1f6;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.ph-table tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.ph-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ph-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.ph-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ph-badge-success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.ph-badge-warning { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.ph-badge-danger  { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.ph-badge-info    { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.ph-badge-muted   { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+.ph-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.ph-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+}
+
+.ph-modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    box-shadow: 0 24px 48px -18px rgba(15, 23, 42, .45);
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+@media (min-width: 640px) {
+    .ph-modal-backdrop { align-items: center; padding: 16px; }
+    .ph-modal-card { border-radius: 16px; padding: 24px; }
+}
+
+/* ---------------------------------------------------------------
+   Compatibility with legacy Tailwind templates (POS, etc.)
+   --------------------------------------------------------------- */
+.h-screen { height: 100vh; height: 100dvh; }
+.pos-terminal { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.overflow-x-auto { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.pos-mobile-bottom-bar { padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+
+/* POS keeps its sidebar wrapper in the flex flow */
+.pos-terminal > .dashboard-sidebar-wrapper {
+    width: 264px;
+    flex: 0 0 264px;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    z-index: 30;
+}
+
+.pos-terminal > .dashboard-sidebar-wrapper .sidebar,
+.pos-terminal .fixed .sidebar {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    transform: none;
+}
+
+.pos-terminal .mobile-drawer-wrapper .sidebar {
+    width: 264px;
+}
+
+@media screen and (max-width: 1023.98px) {
+    .pos-terminal > .dashboard-sidebar-wrapper {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    input, select, textarea { font-size: 16px !important; }
+}
+
+/* Bootstrap modal-like compatibility: keep legacy fixed z-50 modals above sidebar */
+.fixed.inset-0.z-50 { z-index: 1050; }
+
+/* Legacy dashboard layout wrapper kept for older pages */
+.dashboard-layout-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.dashboard-sidebar-wrapper {
+    width: 264px;
+    flex: 0 0 264px;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.dashboard-sidebar-wrapper .sidebar,
+.fixed .sidebar {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    transform: none !important;
+}
+
+.dashboard-main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+@media (max-width: 1023.98px) {
+    .dashboard-layout-container > .dashboard-sidebar-wrapper {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .dashboard-layout-container { flex-direction: row; }
+}
+
+/* Print-friendly statement */
+@media print {
+    .sidebar, .top-navbar, .side-overlay, .no-print { display: none !important; }
+    .dashboard-main-wrapper { margin: 0 !important; }
+    .dashboard-body { padding: 0 !important; }
+}

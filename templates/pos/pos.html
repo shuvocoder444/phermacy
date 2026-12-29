@@ -12,9 +12,7 @@
     <div class="lg:hidden absolute top-0 left-0 right-0 h-14 bg-white border-b border-slate-200 z-40 flex items-center justify-between px-4 shadow-sm">
         <div class="flex items-center space-x-2.5">
             <button @click="mobileMenuOpen = true" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 active:scale-95">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
+                <i class="ph ph-list w-6 h-6" aria-hidden="true"></i>
             </button>
             <div class="flex min-w-0 items-center space-x-2">
                 {% if store_logo %}<img src="{{ store_logo }}" alt="{{ store_name }}" class="w-7 h-7 rounded-lg object-contain">{% else %}<div class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black flex items-center justify-center text-sm shadow-sm">+</div>{% endif %}
@@ -29,7 +27,7 @@
                 onclick="window.location.reload(true)"
                 class="mobile-optional-action p-2 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-700 text-xs font-bold shadow-sm"
                 title="রিফ্রেশ করুন">
-                🔄
+                <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
             </button>
             <!-- Mobile Stock In Button -->
             <button
@@ -37,7 +35,7 @@
                 @click="$dispatch('open-stock-in')"
                 class="p-2 rounded-xl bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold shadow-sm"
                 title="নতুন ব্যাচ স্টক ইন">
-                📦
+                <i class="ph ph-package" aria-hidden="true"></i>
             </button>
             <!-- Mobile Voice Button -->
             <button
@@ -45,14 +43,14 @@
                 @click="toggleVoice()"
                 :class="isListening ? 'bg-rose-500 text-white animate-pulse' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
                 class="p-2 rounded-xl text-sm font-bold shadow-sm">
-                🎙️
+                <i class="ph ph-microphone" aria-hidden="true"></i>
             </button>
             <!-- Mobile Camera Button -->
             <button
                 type="button"
                 @click="openCameraModal()"
                 class="p-2 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200 text-sm font-bold shadow-sm">
-                📸
+                <i class="ph ph-camera" aria-hidden="true"></i>
             </button>
         </div>
     </div>
@@ -79,7 +77,7 @@
         <!-- Phone catalog search: shares the live medicine endpoint with desktop search. -->
         <div class="lg:hidden relative z-20 shrink-0 border-b border-slate-200 bg-white p-2">
             <div class="relative">
-                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">⌕</span>
+                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
                 <input
                     type="search"
                     id="drug-search-input-mobile"
@@ -87,7 +85,7 @@
                     x-model="quickSearch"
                     name="q"
                     autocomplete="off"
-                    placeholder="ওষুধের নাম লিখে সার্চ করুন (যেমন: Napa, Stosec)"
+                    placeholder="ওষুধের নাম লিখে সার্চ করুন"
                     hx-get="{% url 'pos:search' %}"
                     hx-trigger="input changed delay:180ms, search"
                     hx-target="#mobile-search-results-dropdown"
@@ -114,8 +112,8 @@
                     type="button"
                     @click="$dispatch('open-stock-in')"
                     class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap cursor-pointer"
-                    title="নতুন ব্যাচ স্টক ইনওয়ার্ড (Stock In) করুন">
-                    <span>📦</span>
+                    title="নতুন ব্যাচ স্টক ইন করুন">
+                    <span><i class="ph ph-package" aria-hidden="true"></i></span>
                     <span>স্টক ইন</span>
                 </button>
 
@@ -124,8 +122,8 @@
                     type="button"
                     @click="openCameraModal()"
                     class="px-2.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
-                    title="ক্যামেরা স্ক্যানার (F6)">
-                    <span>📸</span>
+                    title="ক্যামেরা স্ক্যানার">
+                    <span><i class="ph ph-camera" aria-hidden="true"></i></span>
                     <span><kbd class="bg-cyan-200/80 px-1 py-0.5 rounded text-[10px] font-mono text-cyan-900">F6</kbd> স্ক্যান</span>
                 </button>
 
@@ -135,8 +133,8 @@
                     @click="toggleVoice()"
                     :class="isListening ? 'bg-rose-500 text-white animate-pulse border-rose-400' : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'"
                     class="px-2.5 py-1.5 rounded-xl border font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
-                    title="ভয়েস কমান্ড (F3)">
-                    <span>🎙️</span>
+                    title="ভয়েস কমান্ড">
+                    <span><i class="ph ph-microphone" aria-hidden="true"></i></span>
                     <span><kbd :class="isListening ? 'bg-rose-700 text-white' : 'bg-emerald-200/80 text-emerald-900'" class="px-1 py-0.5 rounded text-[10px] font-mono">F3</kbd> ভয়েস</span>
                     <span x-show="isListening" class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
                 </button>
@@ -147,7 +145,7 @@
                     @click="openAiConfigModal()"
                     class="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
                     title="Google Gemini AI ও মাল্টিমোডাল ইঞ্জিন সেটিংস">
-                    <span>🤖</span>
+                    <span><i class="ph ph-robot" aria-hidden="true"></i></span>
                     <span>AI</span>
                     <span x-show="isAiActive" class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-sm" title="Gemini AI সক্রিয়"></span>
                 </button>
@@ -157,8 +155,8 @@
                     type="button"
                     @click="openTrainModal('')"
                     class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
-                    title="AI কে ঔষধ শেখান (F7)">
-                    <span>🎓</span>
+                    title="AI কে ঔষধ শেখান">
+                    <span><i class="ph ph-graduation-cap" aria-hidden="true"></i></span>
                     <span><kbd class="bg-indigo-200/80 px-1 py-0.5 rounded text-[10px] font-mono text-indigo-900">F7</kbd> শেখান</span>
                 </button>
 
@@ -170,7 +168,7 @@
                     onclick="document.getElementById('recent-invoices-modal').classList.remove('hidden')"
                     class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
                     title="আজকের তৈরি ইনভয়েসসমূহ দেখুন বা পুনরায় প্রিন্ট করুন">
-                    <span>📜</span>
+                    <span><i class="ph ph-scroll" aria-hidden="true"></i></span>
                     <span>রসিদ</span>
                 </button>
 
@@ -182,7 +180,7 @@
                     hx-swap="outerHTML"
                     class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
                     title="বর্তমান কার্টটি স্থগিত রাখুন ও নতুন কাস্টমারের বিল করুন">
-                    <span>⏸️</span>
+                    <span><i class="ph ph-pause" aria-hidden="true"></i></span>
                     <span>হোল্ড</span>
                 </button>
 
@@ -194,7 +192,7 @@
                     onclick="document.getElementById('held-carts-modal').classList.remove('hidden')"
                     class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold flex items-center space-x-1 transition-all shadow-xs active:scale-95 whitespace-nowrap"
                     title="স্থগিত রাখা কার্টগুলো দেখুন ও রিস্টোর করুন">
-                    <span>📁</span>
+                    <span><i class="ph ph-folder" aria-hidden="true"></i></span>
                     <span>সংরক্ষিত</span>
                 </button>
 
@@ -214,11 +212,11 @@
             <!-- Pharmacist & Live Clock -->
             <div class="flex items-center space-x-4">
                 <div class="text-right">
-                    <div class="text-xs font-bold text-slate-800">{{ request.user.get_full_name|default:"ফার্মাসিস্ট (Pharmacist)" }}</div>
+                    <div class="text-xs font-bold text-slate-800">{{ request.user.get_full_name|default:"ফার্মাসিস্ট" }}</div>
                     <div class="text-[11px] text-emerald-600 font-mono font-bold" x-text="currentTime"></div>
                 </div>
                 <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 font-bold text-xs">
-                    👨‍⚕️
+                    <i class="ph ph-user-circle" aria-hidden="true"></i>
                 </div>
             </div>
         </header>
@@ -236,7 +234,7 @@
                     <div class="w-1.5 bg-rose-500 rounded-full animate-bounce h-4" style="animation-delay: 0.3s;"></div>
                 </div>
                 <div class="truncate">
-                    <span class="font-bold text-xs sm:text-sm text-rose-700">🎙️ শুনছি: </span>
+                    <span class="font-bold text-xs sm:text-sm text-rose-700"><i class="ph ph-microphone" aria-hidden="true"></i> শুনছি: </span>
                     <span class="text-xs text-rose-800 font-medium" x-text="speechTranscript || 'মুখে বলুন: নাপা ১০টা, সারজেল ২০ বিশটা, কাফ সিরাপ ২টা...'"></span>
                 </div>
             </div>
@@ -263,7 +261,7 @@
                 <div class="p-3 bg-white border-b border-slate-200 space-y-2 shrink-0">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-1.5">
-                            <span class="text-sm">📦</span>
+                            <span class="text-sm"><i class="ph ph-package" aria-hidden="true"></i></span>
                             <h3 class="font-black text-xs uppercase tracking-wider text-slate-800">ইনভেন্টরি স্টক ও জনপ্রিয় ঔষধ</h3>
                         </div>
                         <span class="text-[11px] font-bold text-slate-400 font-mono">দ্রুত বিক্রির ওষুধ</span>
@@ -272,9 +270,7 @@
                     <!-- Instant Live Catalog Search (F2) -->
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
+                            <i class="ph ph-magnifying-glass w-3.5 h-3.5" aria-hidden="true"></i>
                         </div>
                         <input
                             type="text"
@@ -282,7 +278,7 @@
                             x-ref="searchInput"
                             x-model="quickSearch"
                             name="q"
-                            placeholder="ঔষধ সার্চ করুন (যেমন: Stosec, Napa, Sergel)... (F2)"
+                            placeholder="ঔষধ সার্চ করুন"
                             hx-get="{% url 'pos:search' %}"
                             hx-trigger="input changed delay:120ms, keyup changed delay:120ms, search"
                             hx-target="#search-results-dropdown"
@@ -297,7 +293,7 @@
                                 x-show="quickSearch && quickSearch.length > 0"
                                 @click="quickSearch = ''; searchOpen = false; $refs.searchInput.value = '';"
                                 class="text-slate-400 hover:text-slate-600 text-xs px-1 font-bold">
-                                ✕
+                                <i class="ph ph-x" aria-hidden="true"></i>
                             </button>
                             <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-mono text-emerald-800 font-bold">F2</span>
                         </div>
@@ -319,7 +315,7 @@
                             @click="activeCategory = 'all'"
                             :class="activeCategory === 'all' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold'"
                             class="px-2.5 py-1 rounded-lg shrink-0 transition-all flex items-center space-x-1">
-                            <span>📦</span>
+                            <span><i class="ph ph-package" aria-hidden="true"></i></span>
                             <span>সব স্টক</span>
                         </button>
                         <button
@@ -327,7 +323,7 @@
                             @click="activeCategory = 'fav'"
                             :class="activeCategory === 'fav' ? 'bg-amber-500 text-white font-black shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold'"
                             class="px-2.5 py-1 rounded-lg shrink-0 transition-all flex items-center space-x-1">
-                            <span>⭐</span>
+                            <span><i class="ph ph-star" aria-hidden="true"></i></span>
                             <span>ফেভারিট</span>
                             <span class="ml-0.5 px-1 rounded-full text-[9px]" :class="activeCategory === 'fav' ? 'bg-amber-700 text-white' : 'bg-slate-200 text-slate-600'" x-text="favorites.length"></span>
                         </button>
@@ -336,28 +332,28 @@
                             @click="activeCategory = 'gastric'"
                             :class="activeCategory === 'gastric' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold'"
                             class="px-2.5 py-1 rounded-lg shrink-0 transition-all">
-                            💊 গ্যাস্ট্রিক
+                            <i class="ph ph-pill" aria-hidden="true"></i> গ্যাস্ট্রিক
                         </button>
                         <button
                             type="button"
                             @click="activeCategory = 'fever'"
                             :class="activeCategory === 'fever' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold'"
                             class="px-2.5 py-1 rounded-lg shrink-0 transition-all">
-                            🌡️ জ্বর-ব্যথা
+                            <i class="ph ph-thermometer" aria-hidden="true"></i> জ্বর-ব্যথা
                         </button>
                         <button
                             type="button"
                             @click="activeCategory = 'allergy'"
                             :class="activeCategory === 'allergy' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold'"
                             class="px-2.5 py-1 rounded-lg shrink-0 transition-all">
-                            🫁 এলার্জি
+                            <i class="ph ph-lungs" aria-hidden="true"></i> এলার্জি
                         </button>
                         <button
                             type="button"
                             @click="activeCategory = 'saline'"
                             :class="activeCategory === 'saline' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold'"
                             class="px-2.5 py-1 rounded-lg shrink-0 transition-all">
-                            💧 স্যালাইন
+                            <i class="ph ph-drop" aria-hidden="true"></i> স্যালাইন
                         </button>
                     </div>
                 </div>
@@ -383,13 +379,13 @@
                         @click="openCheckoutModal()"
                         class="py-2.5 px-5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold rounded-2xl shadow-md shadow-emerald-600/25 flex items-center space-x-1.5 transition-all transform active:scale-95 cursor-pointer text-sm shrink-0"
                         title="পেমেন্ট কাউন্টারে প্রবেশ করুন">
-                        <span>⚡ পেমেন্ট</span>
+                        <span><i class="ph ph-lightning" aria-hidden="true"></i> পেমেন্ট</span>
                         <span class="hidden" id="cart-btn-grand-total">৳{{ cart.grand_total|default:cart.total_payable|default:'0.00' }}</span>
                     </button>
 
                     <!-- Grand Total Net Amount (Large Font) -->
                     <div class="text-left px-2 sm:px-3 border-l-2 border-slate-200 shrink-0">
-                        <span class="text-[10px] uppercase font-black text-slate-400 tracking-wider block leading-none mb-0.5">সর্বমোট (Net Total)</span>
+                        <span class="text-[10px] uppercase font-black text-slate-400 tracking-wider block leading-none mb-0.5">সর্বমোট</span>
                         <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight leading-none" id="cart-grand-total">৳{{ cart.grand_total|default:cart.total_payable|default:'0.00' }}</span>
                     </div>
 
@@ -461,7 +457,7 @@
                             hx-confirm="আপনি কি সম্পূর্ণ কার্টটি মুছে ফেলতে চান?"
                             class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all active:scale-95 flex items-center space-x-1"
                             title="কার্ট খালি করুন [F8]">
-                            <span>🗑️</span>
+                            <span><i class="ph ph-trash" aria-hidden="true"></i></span>
                             <span>খালি [F8]</span>
                         </button>
                     </div>
@@ -471,13 +467,13 @@
                         <input
                             type="text"
                             id="customer-phone-input"
-                            placeholder="📱 কাস্টমার মোবাইল"
+                            placeholder=" কাস্টমার মোবাইল"
                             value="{{ cart.customer_phone }}"
                             class="w-28 sm:w-32 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-slate-800 placeholder-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none">
                         <input
                             type="text"
                             id="customer-name-input"
-                            placeholder="👤 নাম (Walk-in)"
+                            placeholder="কাস্টমারের নাম"
                             value="{{ cart.customer_name|default:'Walk-in Customer' }}"
                             class="w-28 sm:w-36 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 placeholder-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none">
                     </div>
@@ -502,14 +498,14 @@
                     type="button"
                     @click="openCheckoutModal()"
                     class="px-4 sm:px-5 py-2.5 bg-emerald-600 active:bg-emerald-700 text-white font-extrabold rounded-xl text-xs shadow-md shadow-emerald-600/20 flex items-center gap-1.5 whitespace-nowrap">
-                    <span>চেকআউট ⚡</span>
+                    <span>চেকআউট <i class="ph ph-lightning" aria-hidden="true"></i></span>
                 </button>
             </div>
         </div>
         <section x-show="mobileDrawerOpen" x-cloak x-transition class="lg:hidden fixed bottom-20 left-3 right-3 z-40 max-h-[45dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl pos-mobile-drawer">
             <div class="mb-3 flex items-center justify-between">
                 <h3 class="text-sm font-extrabold text-slate-800">কাস্টমার ও ডিসকাউন্ট</h3>
-                <button type="button" @click="mobileDrawerOpen = false" class="rounded-lg px-2 py-1 text-slate-500">✕</button>
+                <button type="button" @click="mobileDrawerOpen = false" class="rounded-lg px-2 py-1 text-slate-500"><i class="ph ph-x" aria-hidden="true"></i></button>
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <input type="tel" inputmode="tel" placeholder="কাস্টমার মোবাইল" value="{{ cart.customer_phone }}" @input="document.getElementById('customer-phone-input').value = $el.value" class="min-w-0 rounded-xl border border-slate-200 px-3 py-2 text-sm">
@@ -538,17 +534,17 @@
 
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                 <div class="flex items-center space-x-2.5">
-                    <span class="text-xl">💊</span>
+                    <span class="text-xl"><i class="ph ph-pill" aria-hidden="true"></i></span>
                     <div>
-                        <h3 class="font-extrabold text-slate-800 text-sm">নতুন ঔষধ যুক্ত করুন (Add Medicine)</h3>
-                        <p class="text-[11px] text-slate-500">নাম টাইপ করে সরাসরি সিস্টেমে এন্ট্রি দিন ও কার্টে যোগ করুন</p>
+                        <h3 class="font-extrabold text-slate-800 text-sm">নতুন ঔষধ যুক্ত করুন</h3>
+                        
                     </div>
                 </div>
                 <button
                     type="button"
                     @click="addDrugModalOpen = false"
                     class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-black flex items-center justify-center">
-                    ✕
+                    <i class="ph ph-x" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -562,7 +558,7 @@
                 {% csrf_token %}
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">ঔষধের ব্র্যান্ড নাম * (যেমন: Napa, Maxpro 20, Tusca Syrup)</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ঔষধের ব্র্যান্ড নাম *</label>
                     <input
                         type="text"
                         name="brand_name"
@@ -574,39 +570,39 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">ডোজের ধরন (Dosage Form) *</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ডোজের ধরন *</label>
                         <select name="dosage_form" id="add-drug-dosage-form" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                            <option value="Tablet">ট্যাবলেট (Tablet)</option>
-                            <option value="Syrup">সিরাপ (Syrup)</option>
-                            <option value="Capsule">ক্যাপসুল (Capsule)</option>
-                            <option value="Suspension">সাসপেনশন (Suspension)</option>
-                            <option value="Injection">ইনজেকশন (Injection)</option>
-                            <option value="Eye Drops">আই ড্রপ (Eye Drops)</option>
-                            <option value="Ear Drops">কানের ড্রপ (Ear Drops)</option>
-                            <option value="Cream">ক্রিম (Cream)</option>
-                            <option value="Ointment">মলম (Ointment)</option>
-                            <option value="Nasal Spray">ন্যাজাল স্প্রে (Nasal Spray)</option>
-                            <option value="Inhaler">ইনহেলার (Inhaler)</option>
+                            <option value="Tablet">ট্যাবলেট</option>
+                            <option value="Syrup">সিরাপ</option>
+                            <option value="Capsule">ক্যাপসুল</option>
+                            <option value="Suspension">সাসপেনশন</option>
+                            <option value="Injection">ইনজেকশন</option>
+                            <option value="Eye Drops">আই ড্রপ</option>
+                            <option value="Ear Drops">কানের ড্রপ</option>
+                            <option value="Cream">ক্রিম</option>
+                            <option value="Ointment">মলম</option>
+                            <option value="Nasal Spray">ন্যাজাল স্প্রে</option>
+                            <option value="Inhaler">ইনহেলার</option>
                             <option value="Oral Saline / Powder">স্যালাইন / পাউডার</option>
-                            <option value="Suppository">সাপোজিটরি (Suppository)</option>
-                            <option value="IV Infusion">আইভি স্যালাইন (IV Infusion)</option>
+                            <option value="Suppository">সাপোজিটরি</option>
+                            <option value="IV Infusion">আইভি স্যালাইন</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">পাওয়ার / সাইজ (Strength)</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">পাওয়ার / সাইজ</label>
                         <input type="text" name="strength" id="add-drug-strength" placeholder="যেমন: 500 mg, 100 ml, 20 mg" value="500 mg" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">জেনেরিক নাম (Generic)</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">জেনেরিক নাম</label>
                         <input type="text" name="generic_name" id="add-drug-generic" placeholder="যেমন: Paracetamol, Esomeprazole" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">কোম্পানির নাম (Manufacturer)</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">কোম্পানির নাম</label>
                         <input type="text" name="manufacturer" id="add-drug-manufacturer" placeholder="যেমন: Square, Incepta, Beximco" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     </div>
                 </div>
@@ -629,7 +625,7 @@
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                     <button type="button" @click="addDrugModalOpen = false" class="px-4 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs hover:bg-slate-200">বাতিল</button>
                     <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold rounded-xl text-xs shadow-md shadow-emerald-600/25 active:scale-95 flex items-center gap-1.5">
-                        <span>সংরক্ষণ ও কার্টে যোগ করুন ⚡</span>
+                        <span>সংরক্ষণ ও কার্টে যোগ করুন <i class="ph ph-lightning" aria-hidden="true"></i></span>
                     </button>
                 </div>
             </form>
@@ -649,10 +645,10 @@
 
             <div class="px-4 py-3 sm:py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
                 <div class="flex items-center space-x-2">
-                    <span class="text-xl">📸</span>
+                    <span class="text-xl"><i class="ph ph-camera" aria-hidden="true"></i></span>
                     <div>
                         <h3 class="font-black text-slate-800 text-xs sm:text-sm">প্রেসক্রিপশন ও মেডিসিন স্ক্যানার</h3>
-                        <p class="text-[10px] sm:text-[11px] text-slate-500">ঔষধের নাম বা প্রেসক্রিপশন ক্যামেরার সামনে ধরুন</p>
+                        
                     </div>
                 </div>
                 <div class="flex items-center space-x-2">
@@ -661,14 +657,14 @@
                         @click="toggleFlashlight()"
                         class="px-2.5 py-1.5 rounded-full bg-slate-200 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 font-bold text-[10px] sm:text-xs flex items-center space-x-1 transition-colors"
                         :class="{ 'bg-emerald-100 text-emerald-700 ring-2 ring-emerald-500': torchOn }">
-                        <span>💡</span>
+                        <span><i class="ph ph-lightbulb" aria-hidden="true"></i></span>
                         <span class="hidden sm:inline">ফ্লাশ</span>
                     </button>
                     <button
                         type="button"
                         @click="closeCameraModal()"
                         class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-700 font-black flex items-center justify-center transition-colors">
-                        ✕
+                        <i class="ph ph-x" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -713,9 +709,8 @@
                 id="camera-scan-results-box"
                 class="flex-1 min-h-[160px] max-h-[55dvh] sm:max-h-[380px] overflow-y-auto p-2.5 sm:p-4 bg-slate-50 border-t border-slate-200">
                 <div class="p-6 text-center text-slate-400 space-y-1">
-                    <span class="text-3xl block mb-1">📸</span>
+                    <span class="text-3xl block mb-1"><i class="ph ph-camera" aria-hidden="true"></i></span>
                     <p class="text-xs font-bold text-slate-600">ঔষধের নাম সোজাভাবে ফ্রেমে রাখুন</p>
-                    <p class="text-[11px] text-slate-400">নিচের "⚡ স্ক্যান ও ম্যাচ করুন" বাটনে চাপুন</p>
                 </div>
             </div>
 
@@ -740,7 +735,7 @@
                         @click="document.getElementById('camera-file-input').click()"
                         :disabled="ocrScanning"
                         class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center space-x-1 transition-colors">
-                        <span>📁</span>
+                        <span><i class="ph ph-folder" aria-hidden="true"></i></span>
                         <span class="hidden sm:inline">ছবি আপলোড</span>
                     </button>
                     <button
@@ -748,7 +743,7 @@
                         @click="captureAndScan()"
                         :disabled="ocrScanning"
                         class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-xs shadow-md shadow-emerald-600/30 flex items-center space-x-1.5 transition-all">
-                        <span>⚡</span>
+                        <span><i class="ph ph-lightning" aria-hidden="true"></i></span>
                         <span>স্ক্যান ও ম্যাচ করুন</span>
                     </button>
                 </div>
@@ -769,7 +764,7 @@
 
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-purple-50">
                 <div class="flex items-center space-x-2">
-                    <span class="text-xl">🎓</span>
+                    <span class="text-xl"><i class="ph ph-graduation-cap" aria-hidden="true"></i></span>
                     <div>
                         <h3 class="font-extrabold text-purple-900 text-sm">AI ঔষধ ট্রেইনিং (শেখানো)</h3>
                         <p class="text-[11px] text-purple-700">যেকোনো ভয়েস উচ্চারণ বা স্ক্যান টেক্সট সরাসরি আসল ওষুধের সাথে লিংক করুন</p>
@@ -779,7 +774,7 @@
                     type="button"
                     @click="trainModalOpen = false"
                     class="w-7 h-7 rounded-full bg-purple-200/60 hover:bg-rose-100 hover:text-rose-600 text-purple-900 font-black flex items-center justify-center transition-colors text-xs">
-                    ✕
+                    <i class="ph ph-x" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -794,12 +789,12 @@
                         required
                         placeholder="যেমন: নাপা লাল, টাইপ্লাস, এন্টাসিড সিরাপ"
                         class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none">
-                    <p class="text-[10px] text-slate-400 mt-1">কাস্টমার মুখে যা বলে বা ক্যামেরায় যেভাবে আসে তা লিখুন।</p>
+                    
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">
-                        আসল ঔষধের নাম (Database Brand Name) *
+                        আসল ঔষধের নাম *
                     </label>
                     <input
                         type="text"
@@ -807,23 +802,23 @@
                         required
                         placeholder="যেমন: Napa Extra, Ty-plus, Entacyd Plus"
                         class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-emerald-800 focus:ring-2 focus:ring-purple-500 focus:outline-none">
-                    <p class="text-[10px] text-slate-400 mt-1">ডাটাবেজে থাকা ওষুধের ব্র্যান্ডের সঠিক নাম দিন।</p>
+                    
                 </div>
 
                 <div x-show="trainSuccessMsg" x-cloak class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-bold flex items-center space-x-1">
-                    <span>✓</span>
+                    <span><i class="ph ph-check" aria-hidden="true"></i></span>
                     <span x-text="trainSuccessMsg"></span>
                 </div>
 
                 <div x-show="trainErrorMsg" x-cloak class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs font-bold flex items-center space-x-1">
-                    <span>✕</span>
+                    <span><i class="ph ph-x" aria-hidden="true"></i></span>
                     <span x-text="trainErrorMsg"></span>
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                     <button type="button" @click="trainModalOpen = false" class="px-4 py-2 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs hover:bg-slate-200">বাতিল</button>
                     <button type="submit" :disabled="trainingSaving" class="px-5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold rounded-xl text-xs shadow-md shadow-purple-600/25 active:scale-95 flex items-center gap-1.5">
-                        <span x-text="trainingSaving ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন ও সফটওয়্যারকে শেখান ⚡'"></span>
+                        <span x-text="trainingSaving ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন ও সফটওয়্যারকে শেখান'"></span>
                     </button>
                 </div>
             </form>
@@ -842,7 +837,7 @@
 
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50">
                 <div class="flex items-center space-x-2">
-                    <span class="text-xl">🤖</span>
+                    <span class="text-xl"><i class="ph ph-robot" aria-hidden="true"></i></span>
                     <div>
                         <h3 class="font-extrabold text-slate-900 text-sm">মাল্টিমোডাল AI সেটিংস</h3>
                         <p class="text-[11px] text-slate-600">Google Gemini 2.0 Flash Vision & Voice ইন্টিগ্রেশন</p>
@@ -852,7 +847,7 @@
                     type="button"
                     @click="aiModalOpen = false"
                     class="w-7 h-7 rounded-full bg-slate-200/60 hover:bg-rose-100 hover:text-rose-600 text-slate-700 font-black flex items-center justify-center transition-colors text-xs">
-                    ✕
+                    <i class="ph ph-x" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -861,15 +856,13 @@
                 <div class="p-3 rounded-2xl border flex items-center justify-between"
                      :class="isAiActive ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-800'">
                     <div class="flex items-center space-x-2">
-                        <span class="text-base" x-text="isAiActive ? '✨' : '⚙️'"></span>
+                        <span class="text-base"><i class="ph ph-sparkle" aria-hidden="true"></i></span>
                         <div>
-                            <div class="font-bold" x-text="isAiActive ? 'Gemini 2.0 Flash সক্রিয় ⚡' : 'লোকাল স্মার্ট ইঞ্জিন চলমান'"></div>
+                            <div class="font-bold" x-text="isAiActive ? 'Gemini 2.0 Flash সক্রিয়' : 'লোকাল স্মার্ট ইঞ্জিন চলমান'"></div>
                             <div class="text-[10px]" x-text="isAiActive ? 'ক্যামেরা ও ভয়েসে সুপার-হিউম্যান অ্যাকুরেসি চালু রয়েছে' : 'ফ্রি Gemini API Key দিলে ক্যামেরা স্ক্যান ১০০% নির্ভুল হবে'"></div>
                         </div>
                     </div>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                          :class="isAiActive ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-900'"
-                          x-text="isAiActive ? 'ACTIVE' : 'OFFLINE MODE'"></span>
+
                 </div>
 
                 <!-- API Key Input -->
@@ -877,19 +870,19 @@
                     <div class="flex items-center justify-between mb-1">
                         <label class="font-bold text-slate-700">Google Gemini API Key</label>
                         <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="text-[11px] text-indigo-600 hover:underline font-bold flex items-center gap-0.5">
-                            <span>🔑 ফ্রি Key নিন</span>
-                            <span>↗</span>
+                            <span><i class="ph ph-key" aria-hidden="true"></i> ফ্রি Key নিন</span>
+                            <span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
                         </a>
                     </div>
                     <div x-show="savedApiKeyMasked" class="mb-2 p-2.5 bg-slate-100 rounded-xl flex items-center justify-between text-[11px]">
                         <span class="text-slate-600">সংরক্ষিত Key: <strong class="font-mono text-slate-800" x-text="savedApiKeyMasked"></strong></span>
-                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded-md">✓ সেভ আছে</span>
+                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded-md"><i class="ph ph-check" aria-hidden="true"></i> সেভ আছে</span>
                     </div>
                     <div class="relative">
                         <input
                             :type="showApiKey ? 'text' : 'password'"
                             x-model="geminiApiKey"
-                            placeholder="নতুন Key সেট করতে এখানে পেস্ট করুন (যেমন: AIzaSy...)"
+                            placeholder="নতুন API কী এখানে পেস্ট করুন"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 pr-16 text-xs font-mono font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none">
                         <button
                             type="button"
@@ -898,22 +891,22 @@
                             <span x-text="showApiKey ? 'লুকান' : 'দেখুন'"></span>
                         </button>
                     </div>
-                    <p class="text-[10px] text-slate-400 mt-1">Google AI Studio থেকে সম্পূর্ণ বিনামূল্যে (Free of cost) API কী নেওয়া যায়।</p>
+                    
                 </div>
 
                 <!-- Preferred Engine Selector -->
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">পছন্দের AI ইঞ্জিন</label>
                     <select x-model="aiEnginePreference" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none">
-                        <option value="gemini">Google Gemini 2.0 Flash (সর্বোচ্চ নির্ভুল ও দ্রুততম ⚡ - রিকমেন্ডেড)</option>
-                        <option value="local">লোকাল স্মার্ট ইঞ্জিন (Offline Tesseract + Multi-Signal)</option>
+                        <option value="gemini">Google Gemini 2.0 Flash</option>
+                        <option value="local">লোকাল স্মার্ট ইঞ্জিন</option>
                     </select>
                 </div>
 
                 <!-- Test Connection Message -->
                 <div x-show="aiTestMsg" x-cloak class="p-2.5 rounded-xl text-xs font-bold flex items-center space-x-1"
                      :class="aiTestSuccess ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'">
-                    <span x-text="aiTestSuccess ? '✓' : '✕'"></span>
+                    <span x-text="aiTestSuccess ? 'সফল' : 'ব্যর্থ'"></span>
                     <span x-text="aiTestMsg"></span>
                 </div>
 
@@ -924,7 +917,7 @@
                         @click="testAiConnection()"
                         :disabled="aiTesting"
                         class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-colors flex items-center gap-1">
-                        <span x-text="aiTesting ? 'পরীক্ষা হচ্ছে...' : '⚡ কানেকশন টেস্ট'"></span>
+                        <span x-text="aiTesting ? 'পরীক্ষা হচ্ছে...' : 'কানেকশন টেস্ট'"></span>
                     </button>
                     <div class="flex items-center space-x-2">
                         <button type="button" @click="aiModalOpen = false" class="px-3 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs hover:bg-slate-200">বাতিল</button>
@@ -933,7 +926,7 @@
                             @click="saveAiConfig()"
                             :disabled="aiSaving"
                             class="px-5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold rounded-xl text-xs shadow-md shadow-purple-600/25 active:scale-95 flex items-center gap-1.5">
-                            <span x-text="aiSaving ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন ✓'"></span>
+                            <span x-text="aiSaving ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন'"></span>
                         </button>
                     </div>
                 </div>
@@ -1254,7 +1247,7 @@ function posTerminal() {
                 if (resultsBox) {
                     resultsBox.innerHTML = `
                         <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-center text-rose-700 text-xs">
-                            <p class="font-bold">❌ ব্রাউজারে ক্যামেরা সাপোর্ট নেই</p>
+                            <p class="font-bold"><i class="ph ph-x-circle" aria-hidden="true"></i> ব্রাউজারে ক্যামেরা সাপোর্ট নেই</p>
                             <p class="mt-1">নিচের "ছবি আপলোড" বাটন ব্যবহার করে ছবি সিলেক্ট করুন।</p>
                         </div>`;
                 }
@@ -1288,7 +1281,7 @@ function posTerminal() {
                 if (resultsBox) {
                     resultsBox.innerHTML = `
                         <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center text-amber-800 text-xs">
-                            <p class="font-bold">⚠️ ক্যামেরা চালু করা যায়নি</p>
+                            <p class="font-bold"><i class="ph ph-warning" aria-hidden="true"></i> ক্যামেরা চালু করা যায়নি</p>
                             <p class="mt-1 text-[11px] text-amber-700 font-mono">${lastErr ? (lastErr.name + ': ' + lastErr.message) : 'Permission denied'}</p>
                             <p class="mt-2 text-slate-600 text-[11px]">ব্রাউজারে ক্যামেরা পারমিশন এলাউ করুন, অথবা সরাসরি <strong>"ছবি আপলোড"</strong> বাটনে ক্লিক করে ছবি তুলে স্ক্যান করুন।</p>
                         </div>`;
@@ -1620,7 +1613,7 @@ function posTerminal() {
             this.checkoutModalOpen = true;
             const modalContent = document.getElementById('checkout-modal-content');
             if (modalContent) {
-                modalContent.innerHTML = '<div class="p-10 text-center text-slate-500"><span class="inline-block h-6 w-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></span><p class="mt-3 text-sm font-semibold">পেমেন্ট প্রস্তুত হচ্ছে...</p></div>';
+                modalContent.innerHTML = '<div class="p-10 text-center text-slate-500"><p class="mt-3 text-sm font-semibold">পেমেন্ট প্রস্তুত হচ্ছে...</p></div>';
             }
 
             // A just-clicked medicine may still be queued for the cart. Finish

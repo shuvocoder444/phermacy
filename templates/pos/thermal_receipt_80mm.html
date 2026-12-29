@@ -105,38 +105,38 @@
     <!-- Totals -->
     <table>
         <tr>
-            <td class="text-left">মোট মূল্য (Subtotal):</td>
+            <td class="text-left">মোট মূল্য:</td>
             <td class="text-right font-bold">৳{{ invoice.subtotal_mrp }}</td>
         </tr>
         {% if invoice.discount_amount > 0 %}
         <tr>
-            <td class="text-left">ডিসকাউন্ট (Discount):</td>
+            <td class="text-left">ডিসকাউন্ট:</td>
             <td class="text-right">-৳{{ invoice.discount_amount }}</td>
         </tr>
         {% endif %}
         {% if invoice.vat_amount > 0 %}
         <tr>
-            <td class="text-left">ভ্যাট (VAT 2.4%):</td>
+            <td class="text-left">ভ্যাট (২.৪%):</td>
             <td class="text-right">৳{{ invoice.vat_amount }}</td>
         </tr>
         {% endif %}
         <tr style="font-size: 13px;">
-            <td class="text-left font-bold">সর্বমোট প্রদেয় (Net Total):</td>
+            <td class="text-left font-bold">সর্বমোট প্রদেয়:</td>
             <td class="text-right font-bold">৳{{ invoice.total_payable }}</td>
         </tr>
         <tr>
-            <td class="text-left">পরিশোধ (Paid - {{ invoice.get_payment_method_display }}):</td>
+            <td class="text-left">পরিশোধ ({{ invoice.get_payment_method_display }}):</td>
             <td class="text-right font-bold">৳{{ invoice.paid_amount }}</td>
         </tr>
         {% if invoice.due_amount > 0 %}
         <tr style="font-size: 12px; font-weight: bold;">
-            <td class="text-left">বকেয়া (Due / Baki):</td>
+            <td class="text-left">বকেয়া:</td>
             <td class="text-right">৳{{ invoice.due_amount }}</td>
         </tr>
         {% endif %}
         {% if invoice.change_returned > 0 %}
         <tr>
-            <td class="text-left">ফেরত (Change):</td>
+            <td class="text-left">ফেরত:</td>
             <td class="text-right font-bold">৳{{ invoice.change_returned }}</td>
         </tr>
         {% endif %}

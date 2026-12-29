@@ -1,0 +1,12 @@
+    </div>
+    <div class="dashboard-footer no-print">
+        <div class="flex-between flex-wrap gap-12">
+            <p class="text-gray-400 text-13 fw-normal mb-0">&copy; {% now "Y" %} PharmaFlow — ফার্মেসি ম্যানেজমেন্ট সফটওয়্যার</p>
+            <div class="flex-align flex-wrap gap-16">
+                <a href="{% url 'tenant_dashboard:dashboard' %}" class="text-gray-400 text-13 fw-normal hover-text-main-600">ড্যাশবোর্ড</a>
+                <a href="{% url 'pos:screen' %}" class="text-gray-400 text-13 fw-normal hover-text-main-600">পিওএস</a>
+                <a href="{% url 'ledger:dashboard' %}" class="text-gray-400 text-13 fw-normal hover-text-main-600">লেজার</a>
+            </div>
+        </div>
+    </div>
+</div>

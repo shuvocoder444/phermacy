@@ -1,8 +1,8 @@
 <div class="p-6 space-y-4">
     <div class="flex items-center justify-between pb-3 border-b border-slate-200">
         <div class="flex items-center space-x-2">
-            <span class="text-xl">📜</span>
-            <h3 class="text-base font-extrabold text-slate-800">আজকের সাম্প্রতিক বিক্রয় রসিদ (Recent Invoices)</h3>
+            <span class="text-xl"><i class="ph ph-scroll" aria-hidden="true"></i></span>
+            <h3 class="text-base font-extrabold text-slate-800">আজকের সাম্প্রতিক বিক্রয় রসিদ</h3>
         </div>
         <button onclick="document.getElementById('recent-invoices-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 font-bold text-xl leading-none">&times;</button>
     </div>
@@ -52,7 +52,7 @@
                     </td>
                     <td class="py-2.5 px-3 text-center">
                         <a href="{% url 'pos:print_receipt' invoice_id=inv.id %}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px] border border-emerald-200 inline-flex items-center space-x-1">
-                            <span>🖨️</span>
+                            <span><i class="ph ph-printer" aria-hidden="true"></i></span>
                             <span>প্রিন্ট</span>
                         </a>
                     </td>

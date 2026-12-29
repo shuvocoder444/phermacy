@@ -1,14 +1,14 @@
 <div id="cart-container" {% if cart_oob %}hx-swap-oob="outerHTML"{% endif %} class="flex-1 flex flex-col min-h-0 relative bg-white">
-    
+
     <!-- Keep the voice-add sound without covering the cart. -->
     {% if voice_success %}
-    <span x-init="try { if (typeof playCartAddSound === 'function') playCartAddSound(); } catch(e){}" class="hidden" aria-hidden="true"></span>
+
     {% endif %}
 
     <!-- Table Header (Desktop/Tablet) -->
     <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-4 py-1.5 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 select-none">
-        <div class="col-span-6">ঔষধের নাম ও মেয়াদ (Medicine & Expiry)</div>
-        <div class="col-span-3 text-center">পরিমাণ (Qty)</div>
+        <div class="col-span-6">ঔষধের নাম ও মেয়াদ</div>
+        <div class="col-span-3 text-center">পরিমাণ</div>
         <div class="col-span-2 text-right">মোট মূল্য (৳)</div>
         <div class="col-span-1 text-center">মুছুন</div>
     </div>
@@ -30,7 +30,7 @@
                     {% endif %}
                     {% if item.expiry_date %}
                     <span class="inline-flex items-center space-x-0.5 text-[10px] font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/90 shrink-0">
-                        <span>⌛</span>
+                        <span><i class="ph ph-hourglass" aria-hidden="true"></i></span>
                         <span>Exp: {{ item.expiry_date }}</span>
                     </span>
                     {% endif %}
@@ -38,9 +38,9 @@
 
                 <!-- Quantity Controls (Compact) -->
                 <div class="col-span-3 flex items-center justify-center space-x-1">
-                    <button 
-                        type="button" 
-                        hx-post="{% url 'pos:cart_update' %}" 
+                    <button
+                        type="button"
+                        hx-post="{% url 'pos:cart_update' %}"
                         hx-vals='{"batch_id": "{{ item.batch_id }}", "quantity": {{ item.quantity|add:"-1" }} }'
                         hx-target="#cart-container"
                         hx-swap="outerHTML"
@@ -48,23 +48,23 @@
                         title="১টি কমান">
                         -
                     </button>
-                    
-                    <input 
-                        type="number" 
-                        value="{{ item.quantity }}" 
-                        min="1" 
+
+                    <input
+                        type="number"
+                        value="{{ item.quantity }}"
+                        min="1"
                         max="{{ item.max_stock }}"
-                        hx-post="{% url 'pos:cart_update' %}" 
+                        hx-post="{% url 'pos:cart_update' %}"
                         hx-vals='{"batch_id": "{{ item.batch_id }}"}'
                         hx-trigger="change"
                         name="quantity"
                         hx-target="#cart-container"
                         hx-swap="outerHTML"
                         class="w-10 h-6 bg-white border border-slate-300 rounded-lg text-center text-xs font-black font-mono text-emerald-700 focus:border-emerald-500 focus:outline-none shadow-2xs">
-                    
-                    <button 
-                        type="button" 
-                        hx-post="{% url 'pos:cart_update' %}" 
+
+                    <button
+                        type="button"
+                        hx-post="{% url 'pos:cart_update' %}"
                         hx-vals='{"batch_id": "{{ item.batch_id }}", "quantity": {{ item.quantity|add:"1" }} }'
                         hx-target="#cart-container"
                         hx-swap="outerHTML"
@@ -86,17 +86,15 @@
 
                 <!-- Delete Item -->
                 <div class="col-span-1 text-center">
-                    <button 
-                        type="button" 
-                        hx-post="{% url 'pos:cart_remove' %}" 
+                    <button
+                        type="button"
+                        hx-post="{% url 'pos:cart_remove' %}"
                         hx-vals='{"batch_id": "{{ item.batch_id }}"}'
                         hx-target="#cart-container"
                         hx-swap="outerHTML"
                         class="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                         title="কার্ট থেকে মুছে ফেলুন">
-                        <svg class="w-3.5 h-3.5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
+                        <i class="ph ph-trash w-3.5 h-3.5 mx-auto" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -111,16 +109,14 @@
                             <span class="text-[11px] text-slate-500 font-medium">({{ item.dosage_form }})</span>
                         </div>
                     </div>
-                    <button 
-                        type="button" 
-                        hx-post="{% url 'pos:cart_remove' %}" 
+                    <button
+                        type="button"
+                        hx-post="{% url 'pos:cart_remove' %}"
                         hx-vals='{"batch_id": "{{ item.batch_id }}"}'
                         hx-target="#cart-container"
                         hx-swap="outerHTML"
                         class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
+                        <i class="ph ph-trash w-4 h-4" aria-hidden="true"></i>
                     </button>
                 </div>
 
@@ -131,9 +127,9 @@
 
                     <!-- Mobile Quantity Buttons -->
                     <div class="flex items-center space-x-2">
-                        <button 
-                            type="button" 
-                            hx-post="{% url 'pos:cart_update' %}" 
+                        <button
+                            type="button"
+                            hx-post="{% url 'pos:cart_update' %}"
                             hx-vals='{"batch_id": "{{ item.batch_id }}", "quantity": {{ item.quantity|add:"-1" }} }'
                             hx-target="#cart-container"
                             hx-swap="outerHTML"
@@ -141,9 +137,9 @@
                             -
                         </button>
                         <span class="w-8 text-center font-bold text-sm font-mono text-emerald-700">{{ item.quantity }}</span>
-                        <button 
-                            type="button" 
-                            hx-post="{% url 'pos:cart_update' %}" 
+                        <button
+                            type="button"
+                            hx-post="{% url 'pos:cart_update' %}"
                             hx-vals='{"batch_id": "{{ item.batch_id }}", "quantity": {{ item.quantity|add:"1" }} }'
                             hx-target="#cart-container"
                             hx-swap="outerHTML"
@@ -164,12 +160,9 @@
             <!-- Empty Cart State -->
             <div class="h-64 flex flex-col items-center justify-center text-slate-400">
                 <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-2xl mb-3 text-slate-400">
-                    🛒
+                    <i class="ph ph-shopping-cart" aria-hidden="true"></i>
                 </div>
                 <p class="text-base font-bold text-slate-700">কার্টটি বর্তমানে খালি রয়েছে</p>
-                <p class="text-xs text-slate-500 mt-1 text-center px-4">
-                    ডানপাশের তালিকা থেকে সিলেক্ট করুন অথবা 🎙️ ভয়েস বাটনে চাপ দিয়ে মুখে বলুন
-                </p>
             </div>
         {% endif %}
     </div>
