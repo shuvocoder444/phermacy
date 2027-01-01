@@ -20,7 +20,7 @@ Edmate app shell start. Pass: active_tab, sidebar, page_title, page_subtitle (op
         </div>
 
         <div class="flex-align gap-12">
-            <a href="{% url 'pos:screen' %}" class="btn btn-main btn-sm rounded-pill d-none d-sm-inline-flex align-items-center gap-2">
+            <a href="{% url 'pos:screen' %}" hx-boost="false" class="btn btn-main btn-sm rounded-pill d-none d-sm-inline-flex align-items-center gap-2">
                 <i class="ph ph-lightning"></i>
                 <span>পিওএস টার্মিনাল</span>
             </a>
@@ -32,7 +32,7 @@ Edmate app shell start. Pass: active_tab, sidebar, page_title, page_subtitle (op
                     <div class="text-13 fw-bold text-gray-900 text-line-1">{% if request.user.first_name %}{{ request.user.first_name }}{% else %}{{ request.user.username }}{% endif %}</div>
                     <div class="text-11 text-gray-500">{% if request.user.is_superuser %}সুপার এডমিন{% else %}ফার্মেসি এডমিন{% endif %}</div>
                 </div>
-                <a href="{% url 'logout' %}" class="w-36 h-36 rounded-circle bg-danger-50 text-danger-600 flex-center text-18" title="লগআউট" aria-label="লগআউট">
+                <a href="{% url 'logout' %}" hx-boost="false" class="w-36 h-36 rounded-circle bg-danger-50 text-danger-600 flex-center text-18" title="লগআউট" aria-label="লগআউট">
                     <i class="ph ph-sign-out"></i>
                 </a>
             </div>

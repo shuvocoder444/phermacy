@@ -44,7 +44,7 @@
         @keyframes page-loading { from { transform: scaleX(.08); } to { transform: scaleX(.82); } }
     </style>
 </head>
-<body class="pharmacy-body" hx-boost="true">
+<body class="pharmacy-body" {% block body_attrs %}hx-boost="true"{% endblock %}>
     <div class="page-loading-bar fixed inset-x-0 top-0 z-[100] h-1 bg-emerald-500 origin-left scale-x-0 transition-transform duration-200 htmx-indicator" aria-hidden="true"></div>
 
     {% block content %}{% endblock %}

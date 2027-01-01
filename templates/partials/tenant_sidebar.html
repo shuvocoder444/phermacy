@@ -29,7 +29,7 @@
         </li>
 
         <li class="sidebar-menu__item {% if active_tab == 'pos' %}activePage{% endif %}">
-            <a href="{% url 'pos:screen' %}" class="sidebar-menu__link">
+            <a href="{% url 'pos:screen' %}" hx-boost="false" class="sidebar-menu__link">
                 <span class="icon"><i class="ph ph-lightning"></i></span>
                 <span class="text">পিওএস বিক্রয় স্ক্রিন</span>
             </a>
@@ -99,7 +99,7 @@
                 <div class="sidebar-user-role">ফার্মেসি এডমিন</div>
             </div>
         </div>
-        <a href="{% url 'logout' %}" class="sidebar-logout-btn" title="লগআউট" aria-label="লগআউট">
+        <a href="{% url 'logout' %}" hx-boost="false" class="sidebar-logout-btn" title="লগআউট" aria-label="লগআউট">
             <i class="ph ph-sign-out"></i>
         </a>
     </div>

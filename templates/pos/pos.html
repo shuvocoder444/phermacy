@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 
+{% load static %}
 {% block title %}Point of Sale (POS) | {{ store_name }}{% endblock %}
+
+{% block edmate_head %}
+<link rel="stylesheet" href="{% static 'edmate/css/pharmacy-edmate.css' %}">
+{% endblock %}
+{% block edmate_scripts %}
+<script src="{% static 'edmate/js/pharmacy-ui.js' %}"></script>
+{% endblock %}
+{% block body_attrs %}hx-boost="false"{% endblock %}
 
 {% block content %}
 <div
@@ -60,7 +69,9 @@
 
     <!-- Mobile/Tablet Drawer Container -->
     <div x-show="mobileMenuOpen || sidebarOpen" x-cloak class="fixed inset-y-0 left-0 z-50 w-72 lg:hidden">
-        {% include "partials/tenant_sidebar.html" with active_tab="pos" %}
+        <aside class="sidebar pharmacy-sidebar h-full w-full">
+            {% include "partials/tenant_sidebar.html" with active_tab="pos" %}
+        </aside>
     </div>
 
     <!-- Desktop Sidebar (Large screens & Laptops) -->
@@ -68,7 +79,9 @@
         x-show="desktopSidebarVisible"
         x-cloak
         class="dashboard-sidebar-wrapper hidden lg:block shrink-0 h-screen sticky top-0 z-30 transition-all duration-300">
-        {% include "partials/tenant_sidebar.html" with active_tab="pos" %}
+        <aside class="sidebar pharmacy-sidebar h-full w-full">
+            {% include "partials/tenant_sidebar.html" with active_tab="pos" %}
+        </aside>
     </div>
 
     <!-- Main Workspace Area -->
