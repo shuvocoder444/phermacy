@@ -1,0 +1,30 @@
+# Dependencies & Build
+node_modules/
+package-lock.json
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+media/
+media/ai_config.json
+*.pem
+*.key
+
+# Database & Logs
+db.sqlite3
+*.sqlite3
+*.log
+
+# Python / Django caches & collected static
+__pycache__/
+*.py[cod]
+staticfiles/
+
+# Local / Scratch / Duplicate / Template archives
+scratch/
+phermacy/
+edmate-learning-dashboard-html-template/
+deploy_patch.tar.gz
+*.zip
+*.tar.gz
